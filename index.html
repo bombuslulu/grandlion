@@ -28,7 +28,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .gold{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
 h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,6vw,58px);font-weight:900}
-h2{font-size:clamp(26px,3.6vw,38px);font-weight:700}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:700;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
 h3{font-size:19px;font-weight:700}
 p{margin:.4em 0}
 .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -504,11 +504,7 @@ function vPitch(){
    <div class="panel"><h3>5 分鐘版 vs 20 分鐘版</h3><p><b class="gold">5 分鐘</b>：痛點 → 解題 → 亮點 → 案例 → 資源 → 規模化。只講最能打的一條線。</p><p><b class="gold">20 分鐘</b>：為什麼從這裡開始 → 導入產業 → 產品組合 → 估值模型。把邏輯攤開給投資人檢查。</p><p class="small muted">今天 Demo 每組 5 分鐘，直接用 5 分鐘版。</p></div>
    <div class="panel"><h3>商模三段跳：Transform・Solve・Connect</h3><p><b class="gold">Transform 轉換</b>：把客戶的資料或流程，轉成高價值產出（例如趨勢報告）。</p><p><b class="gold">Solve 解題</b>：說清楚你擅長、而且正在解的那一題。</p><p><b class="gold">Connect 連結</b>：看見更多問題後，與策略夥伴形成 API 與人的生態系，提供下一個付費方案。</p></div>
   </div></section>
-  <section class="sec" style="padding-top:0"><div class="panel"><div class="latin small">CASE・SENZFOR</div><h3 style="margin-top:8px">Lulu 的實戰範例：邦鉑科技 SENZFOR 怎麼寫</h3><div class="grid g3" style="margin-top:12px">
-   <div><b class="gold">痛點</b><p class="small">中小企業三個階段各有卡點：招不到人、人進來營收沒成長、經驗傳不下去。不解決，就是營收損失。</p></div>
-   <div><b class="gold">切入點</b><p class="small">從「會議」出發：只有會議能看見跨部門任務的真實執行狀況。鎖定會議頻繁、人才流動高的製造與科技業。</p></div>
-   <div><b class="gold">市場與商模</b><p class="small">小錢 × 大數字：1 萬家客戶 × 每家年費 20 萬，推估 50 億市場；先從企業共學社群拿到第一批名單。</p></div></div>
-   <p class="small muted" style="margin-top:10px">業師提醒：50 億要用案例與數據證明；說「現在已有客戶驗證」比說「未來會很大」更有力。</p></div></section>
+  
   <section class="sec" id="plan" style="padding-top:0"><h2>今天 60 分鐘作戰計畫</h2><div class="ag panel" style="margin-top:16px">
    ${[['0–8 分','選產業、選主角','從同桌夥伴中選一家真實公司或診所，寫下它現在的營運狀況。替你們這組取個名字。'],['8–20 分','痛點、為什麼是現在、解法','用一個真實案例講痛點；把 Sunny 的 AI 轉型觀點放進「為什麼是現在」與「AI 如何融入」。'],['20–35 分','市場、商模、數字','寫出「小錢 × 大數字」計算式、單位經濟、第一批客戶從哪來、12 個月里程碑。'],['35–50 分','用 AI 生成 Pitch Deck','在 BP 頁按「複製 AI 提示詞」，貼到 Claude、ChatGPT 或 Gamma 產生簡報，再上傳回網頁。'],['50–60 分','排練 5 分鐘','選一位上台的人，其他人扮演投資人用業師拷問問一輪。']].map(a=>`<div class="it"><div class="tm" style="font-size:24px">${a[0]}</div><div><h3>${a[1]}</h3><p class="muted">${a[2]}</p></div></div>`).join('')}
   </div></section>
