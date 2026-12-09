@@ -276,12 +276,12 @@ async function refresh(force){
   try{
     const st=await api('getState');
     if(S.token&&!st.me){S.token=null;ls.set('gl_token',null)}
-    S.st=st;S.me=st.me;
+    S.st=st;S.me=st.me;S.live=true;
     const r=route();
     const ae=document.activeElement,typing=ae&&$('#app').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
     if(force||!(typing||(S.dirty&&(r==='me'||r==='bp'||r==='admin'))))render();
     drawWho();
-  }catch(e){if(!S.st){S.st=demoState();render()}toast('連線不穩，稍後自動重試')}
+  }catch(e){if(!S.st){S.st=demoState()}if(!S.live&&!S.liveFail){S.liveFail=true;render()}toast('連線不穩，稍後自動重試')}
 }
 
 /* ---------- utils ---------- */
@@ -670,7 +670,7 @@ function render(){
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
   const html={home:vHome,tables:vTables,map:vMap,agenda:vAgenda,sunny:vSunny,pitch:vPitch,bp:vBP,me:vMe,admin:vAdmin}[r]();
   $('#app').innerHTML=html;S.dirty=false;
-  if(r==='home'){const c=S.seatCode||(S.me&&S.me!=='ADMIN'?S.me:null);if(c)$('#seatOut').innerHTML=seatCard(c)}
+  if(r==='home'){const c=S.seatCode||(S.me&&S.me!=='ADMIN'?S.me:null);if(c)$('#seatOut').innerHTML=(GAS&&!S.live&&!S.liveFail)?'<section class="sec" id="seat"><div class="panel"><p class="muted" style="text-align:center;padding:24px 0">正在載入你的座位…</p></div></section>':seatCard(c)}
   if(r==='map'){drawMap();renderMarket('')}
   if(r==='admin'&&(window.APPURL||S.st.url)&&window.QRCode&&$('#qr')){new QRCode($('#qr'),{text:(window.APPURL||S.st.url),width:200,height:200})}
 }
