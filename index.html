@@ -749,7 +749,7 @@ const ro=new ResizeObserver(()=>{if(route()==='map')drawMap()});ro.observe(docum
 /* ---------- boot ---------- */
 S.st=demoState();if(!GAS)S.me=S.st.me;
 const pre=typeof window.PRE==='string'?window.PRE:'';
-if(pre&&SEED.guests.some(g=>g.code===pre.toUpperCase()))S.seatCode=pre.toUpperCase();
+if(pre)S.seatCode=pre.toUpperCase();
 render();drawWho();
 if(window.VIEW==='clock'||location.hash==='#clock')openClock();
 refresh(true);
