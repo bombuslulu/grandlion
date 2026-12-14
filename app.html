@@ -324,7 +324,7 @@ const mStop=new Set(['與企','與醫','合作','夥伴','提供','經驗','資�
 const mOverlap=(a,b)=>{const A=bigrams(a),B=bigrams(b);let n=0;A.forEach(x=>{if(B.has(x)&&!mStop.has(x))n++});return n};
 /* 「醫療與企業客戶」拆成「醫療客戶」「企業客戶」分開配 */
 function mSplit(need){const parts=String(need).split(/與|、|和|及|[\/]/).map(s=>s.trim()).filter(Boolean);if(parts.length<2)return [need];const last=parts[parts.length-1];const c=MCATS.find(c=>c[1].test(last));const kw=c?(last.match(c[1])||[''])[0]:'';return parts.map(p=>!kw||mcats(p).includes(c[0])?p:p+kw)}
-function mScore(need,offer,o){const nc=mcats(need),ov=mOverlap(need,offer);if(!nc.length)return ov>=2?ov:0;const oc=mcats(offer);if(!oc.includes(nc[0]))return 0;return 10+ov*2+nc.slice(1).filter(c=>oc.includes(c)).length*3+(nc[0]==='醫療專業'&&o&&o.group==='醫界'?2:0)}
+function mScore(need,offer,o){const nc=mcats(need),ov=mOverlap(need,offer);if(!nc.length||(nc.length===1&&nc[0]==='合作夥伴'))return ov>=2?ov:0;const oc=mcats(offer);if(!oc.includes(nc[0]))return 0;return 10+ov*2+nc.slice(1).filter(c=>oc.includes(c)).length*3+(nc[0]==='醫療專業'&&o&&o.group==='醫界'?2:0)}
 /* 需求→可提供（from 是需求方的需求清單，to 是對方清單）；各需求輪流取，同一人只出現一次 */
 function matchPairs(needsOf,offersOf,me){const by={};S.st.guests.forEach(o=>{if(o.code===me.code)return;needsOf(o).forEach(n=>mSplit(n).forEach(v=>offersOf(o).forEach(of=>{const sc=mScore(v,of,o);if(sc>0)(by[v]=by[v]||[]).push({n,o,of,sc})})))});
  const qs=Object.values(by).map(a=>a.sort((x,y)=>y.sc-x.sc));const out=[],used=new Set();let i=0;
