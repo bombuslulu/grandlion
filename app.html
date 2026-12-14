@@ -678,7 +678,7 @@ function openClock(){
 const phOk=id=>/^[\w-]{10,}$/.test(id||'');
 const phThumb=(id,w)=>`https:\/\/drive.google.com/thumbnail?id=${id}&sz=w${w}`;
 const phDl=id=>`https:\/\/drive.google.com/uc?export=download&id=${id}`;
-const phBy=c=>c==='ADMIN'?'工作人員':((G(c)||{}).name||'');
+const phBy=c=>c==='ADMIN'||c==='DRIVE'?'工作人員':((G(c)||{}).name||'');
 function vPhotos(){
   const st=S.st,me=S.me,ps=(st.photos||[]).filter(p=>phOk(p.f)).sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
   const up=me?`<div class="row" style="flex-wrap:wrap;margin-top:14px"><input type="file" id="ph_f" accept="image/*" multiple style="max-width:100%"><button class="btn solid" data-act="phup">上傳照片</button></div><p class="small muted" id="ph_msg" style="margin-top:8px">可一次選多張，照片會自動縮成適合分享的大小。</p>`
