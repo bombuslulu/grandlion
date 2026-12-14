@@ -292,7 +292,12 @@ const themeOf=t=>(S.st.settings.themes||SEED.themes)[t]||{theme:'',why:''};
 const teamName=t=>((S.st.settings.teamNames||{})[t]||'');
 const avCls=g=>g.group==='商界'?'b':g.group==='醫界'?'m':g.group==='特別貴賓'?'v':'';
 const initial=g=>esc(String(g.name).trim().slice(0,1).toUpperCase());
-const disp=g=>esc(g.name)+(g.en?` <span class="muted small">${esc(g.en)}</span>`:'');
+/* 各桌桌長（12-14 Lulu 指定）；桌長被換桌就不顯示 */
+const LEADERS={GL008:1,GL037:2,GL024:3,GL027:4,GL040:5,GL045:6,GL054:7,GL067:8};
+const isLead=g=>!!(g&&LEADERS[g.code]&&LEADERS[g.code]==g.table);
+const leadTag=g=>isLead(g)?' <span class="tag t-PR99" style="font-size:11px">桌長</span>':'';
+const leaderOf=t=>S.st.guests.find(g=>g.table==t&&isLead(g));
+const disp=g=>esc(g.name)+(g.en?` <span class="muted small">${esc(g.en)}</span>`:'')+leadTag(g);
 const members=t=>S.st.guests.filter(g=>g.table==t);
 const tables=()=>[...new Set(S.st.guests.map(g=>g.table).filter(Boolean))].sort((a,b)=>a-b);
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
@@ -333,7 +338,7 @@ function seatCard(code){
   const th=themeOf(g.table),mates=members(g.table).filter(x=>x.code!==code);
   return `<section class="sec" id="seat"><div class="panel">
    <div class="seat"><div class="ring"><div><span class="small muted">TABLE</span><b class="gold">${g.table}</b></div></div>
-   <div><div class="muted small">歡迎，${esc(g.name)}</div><h2>你在第 ${g.table} 桌${teamName(g.table)?`・<span class="gold">${esc(teamName(g.table))}</span>`:''}</h2><p class="lead">${esc(th.theme)}　${esc(th.why)}</p>
+   <div><div class="muted small">歡迎，${esc(g.name)}</div><h2>你在第 ${g.table} 桌${teamName(g.table)?`・<span class="gold">${esc(teamName(g.table))}</span>`:''}</h2><p class="lead">${esc(th.theme)}　${esc(th.why)}</p>${isLead(g)?'<p style="margin-top:8px"><span class="tag t-PR99">桌長</span>　你是本桌桌長，謝謝你帶大家交流！</p>':(leaderOf(g.table)?`<p style="margin-top:8px" class="muted">本桌桌長：<b class="gold">${esc(leaderOf(g.table).name)}</b></p>`:'')}
    <div class="row" style="flex-wrap:wrap;margin-top:10px"><a class="btn solid" href="#tables" data-open-table="${g.table}">看同桌夥伴的優勢</a>${S.me===code?'':`<button class="btn" data-act="login" data-acc="${esc(g.code)}">登入補充我的資源</button>`}</div></div></div>
    <div class="hair"></div><h3 style="margin-bottom:12px">同桌夥伴（${mates.length} 位）</h3>
    <div class="grid g3">${mates.map(personCard).join('')}</div></div></section>`;
@@ -353,12 +358,12 @@ function vTables(){
     return `<section class="sec"><button class="btn sm ghost" data-open-table="">← 全部桌次</button>
     <div class="row" style="margin-top:18px;gap:20px;flex-wrap:wrap"><div style="width:120px">${tableSVG(open)}</div><div style="flex:1"><div class="muted small">第 ${open} 桌・${esc(th.theme)}</div><h2>${teamName(open)?`<span class="gold">${esc(teamName(open))}</span>`:`第 ${open} 桌`}</h2><p class="lead">${esc(th.why)}</p>
     ${my||S.me==='ADMIN'?`<div class="row" style="flex-wrap:wrap;margin-top:8px"><input id="tn" maxlength="24" placeholder="替你們這組取個名字" value="${esc(teamName(open))}" style="max-width:320px"><button class="btn" data-act="teamname" data-t="${open}">儲存組名</button></div>`:`<p class="small muted">組名可由同桌成員登入後自訂。</p>`}</div></div>
-    <div class="hair"></div><div class="grid g3">${m.map(personCard).join('')}</div>
+    <div class="hair"></div><div class="grid g3">${[...m].sort((a,b)=>isLead(b)-isLead(a)).map(personCard).join('')}</div>
     <div class="hair"></div><a class="btn solid" href="#bp" data-bp="${open}">前往這組的商業模式 BP</a></section>`;
   }
   return `<section class="sec"><h2>桌次分配</h2><p class="lead">每一桌就是一個跨界商業模式小組。點進去看每位夥伴的優勢、他能提供的資源，以及他需要什麼。</p>
   <div class="legend"><span><i style="background:#5b8dff"></i>商界</span><span><i style="background:#a77cff"></i>醫界</span><span><i style="background:#e2bf73"></i>PR99</span><span><i style="background:#fff"></i>特別貴賓</span></div>
-  <div class="grid g4" style="margin-top:18px">${tables().map(t=>{const th=themeOf(t);return `<button class="card tbl" data-open-table="${t}">${tableSVG(t)}<div class="muted small">第 ${t} 桌・${members(t).length} 位</div><div class="tname">${teamName(t)?esc(teamName(t)):esc(th.theme)}</div>${teamName(t)?`<div class="small muted">${esc(th.theme)}</div>`:''}</button>`}).join('')}</div></section>`;
+  <div class="grid g4" style="margin-top:18px">${tables().map(t=>{const th=themeOf(t);return `<button class="card tbl" data-open-table="${t}">${tableSVG(t)}<div class="muted small">第 ${t} 桌・${members(t).length} 位${leaderOf(t)?`・桌長 ${esc(leaderOf(t).name)}`:''}</div><div class="tname">${teamName(t)?esc(teamName(t)):esc(th.theme)}</div>${teamName(t)?`<div class="small muted">${esc(th.theme)}</div>`:''}</button>`}).join('')}</div></section>`;
 }
 function personDrawer(code){
   const g=G(code);if(!g)return;
@@ -368,7 +373,7 @@ function personDrawer(code){
   const needs=(p.needs||[]).map(o=>`<span class="chip need">${esc(o)}</span>`).join('')||'<span class="muted small">尚未填寫</span>';
   const lk=l=>{const o=G(l.from===code?l.to:l.from);return o?`<li><b>${esc(o.name)}</b>${l.from===code?' 需要你的「':' 提供「'}${esc(l.res)}」${l.note?`<span class="muted">：${esc(l.note)}</span>`:''}</li>`:''};
   $('#layer').innerHTML=`<div class="ov" data-close="1"><aside class="dr" role="dialog" aria-label="${esc(g.name)} 的資料"><button class="x" data-close="1" aria-label="關閉">×</button>
-   <div class="row"><div class="av ${avCls(g)}" style="width:64px;height:64px;font-size:26px">${initial(g)}</div><div><span class="tag t-${esc(g.group)}">${esc(g.group)}</span>　<span class="muted small">第 ${g.table} 桌</span><h2 style="margin-top:6px">${esc(g.name)}</h2>${g.en?`<div class="latin small" style="letter-spacing:.2em">${esc(g.en)}</div>`:''}</div></div>
+   <div class="row"><div class="av ${avCls(g)}" style="width:64px;height:64px;font-size:26px">${initial(g)}</div><div><span class="tag t-${esc(g.group)}">${esc(g.group)}</span>　<span class="muted small">第 ${g.table} 桌</span><h2 style="margin-top:6px">${esc(g.name)}${leadTag(g)}</h2>${g.en?`<div class="latin small" style="letter-spacing:.2em">${esc(g.en)}</div>`:''}</div></div>
    <p class="muted" style="margin-top:12px">${esc(g.company)}</p>
    <p class="quote" style="margin:18px 0">${esc(p.intro||'')}</p>
    <h3>個人優勢</h3><ul class="list">${(p.strengths||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
@@ -425,7 +430,7 @@ function renderMarket(q){
   const lq=String(q||'').trim().toLowerCase(),f=lq?items.filter(([g,o])=>(o+' '+g.name+' '+(g.en||'')+' '+g.company).toLowerCase().includes(lq)):items;
   const by=new Map();f.forEach(([g,o])=>{if(!by.has(g.code))by.set(g.code,[g,[]]);by.get(g.code)[1].push(o)});
   const rows=[...by.values()].sort((a,b)=>(+a[0].table||99)-(+b[0].table||99)||a[0].code.localeCompare(b[0].code));
-  el.innerHTML=(rows.length?`<p class="small muted" style="margin:0 0 10px">${rows.length} 位貴賓・${f.length} 項資源</p>`:'')+rows.map(([g,os])=>`<div class="mrow" style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)"><button class="chip" data-person="${esc(g.code)}" style="flex:none;min-width:7.5em"><b>${esc(g.name)}</b><span class="muted small">・第${esc(String(g.table||'?'))}桌</span></button><div>${os.map(o=>`<button class="chip g" data-person="${esc(g.code)}">${esc(o)}</button>`).join('')}</div></div>`).join('')||'<div class="empty">找不到相符的資源</div>';
+  el.innerHTML=(rows.length?`<p class="small muted" style="margin:0 0 10px">${rows.length} 位貴賓・${f.length} 項資源</p>`:'')+rows.map(([g,os])=>`<div class="mrow" style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)"><button class="chip" data-person="${esc(g.code)}" style="flex:none;min-width:7.5em"><b>${esc(g.name)}</b>${leadTag(g)}<span class="muted small">・第${esc(String(g.table||'?'))}桌</span></button><div>${os.map(o=>`<button class="chip g" data-person="${esc(g.code)}">${esc(o)}</button>`).join('')}</div></div>`).join('')||'<div class="empty">找不到相符的資源</div>';
 }
 function drawMap(){
   const s=$('#mapsvg');if(!s)return;
@@ -560,7 +565,7 @@ function vMe(){
   recs.sort((a,b)=>b.sc-a.sc);const seen=new Set(),top=recs.filter(r=>{const k=r.o.code+r.of;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
   const arr=a=>(a||[]).join('\n');
   return `<section class="sec"><div class="grid g2" style="align-items:start">
-  <div class="panel"><div class="row"><div class="av ${avCls(g)}" style="width:60px;height:60px;font-size:24px">${initial(g)}</div><div><h2 style="font-size:28px">${esc(g.name)}</h2><div class="muted small">${esc(g.company)}・第 ${g.table} 桌</div></div></div>
+  <div class="panel"><div class="row"><div class="av ${avCls(g)}" style="width:60px;height:60px;font-size:24px">${initial(g)}</div><div><h2 style="font-size:28px">${esc(g.name)}${leadTag(g)}</h2><div class="muted small">${esc(g.company)}・第 ${g.table} 桌</div></div></div>
    <div class="hair"></div><h3>我的資料</h3><p class="small muted">預先填好的內容是 AI 依你的公司與職稱推估，請改成你自己的版本。每行一項。</p>
    <label for="m_intro">一句話介紹</label><textarea id="m_intro" data-me maxlength="200" style="min-height:64px">${esc(p.intro||'')}</textarea>
    <label for="m_str">個人優勢（每行一項）</label><textarea id="m_str" data-me>${esc(arr(p.strengths))}</textarea>
