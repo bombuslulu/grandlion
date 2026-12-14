@@ -278,6 +278,7 @@ async function refresh(force){
   try{
     const st=await api('getState');
     if(S.token&&!st.me){S.token=null;ls.set('gl_token',null)}
+    st.guests=(st.guests||[]).filter(g=>g.group!=='測試'||g.code===st.me);
     S.st=st;S.me=st.me;S.live=true;
     const r=route();
     const ae=document.activeElement,typing=ae&&$('#app').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
@@ -335,6 +336,7 @@ function vHome(){
 }
 function seatCard(code){
   const g=G(code);if(!g)return '';
+  if(!g.table)return `<section class="sec" id="seat"><div class="panel"><div class="muted small">歡迎，${esc(g.name)}</div><h2>這是測試帳號</h2><p class="lead">沒有分配座位，可以用來測試登入、上傳花絮照、投票等功能。</p></div></section>`;
   const th=themeOf(g.table),mates=members(g.table).filter(x=>x.code!==code);
   return `<section class="sec" id="seat"><div class="panel">
    <div class="seat"><div class="ring"><div><span class="small muted">TABLE</span><b class="gold">${g.table}</b></div></div>
