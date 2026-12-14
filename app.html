@@ -289,7 +289,12 @@ async function refresh(force){
 
 /* ---------- utils ---------- */
 const G=c=>S.st.guests.find(g=>g.code===c);
-const themeOf=t=>(S.st.settings.themes||SEED.themes)[t]||{theme:'',why:''};
+/* 每桌分 A、B 組：組別代號＝桌號×10＋1（A）或＋2（B），例如第 3 桌 B 組＝32 */
+const GK=(t,g)=>Number(t)*10+(g==='B'?2:1);
+const gT=k=>k>=10?Math.floor(k/10):Number(k);
+const gL=k=>k>=10?`第 ${gT(k)} 桌 ${k%10===2?'B':'A'} 組`:`第 ${k} 桌`;
+const groups=()=>tables().flatMap(t=>[GK(t,'A'),GK(t,'B')]);
+const themeOf=t=>(S.st.settings.themes||SEED.themes)[gT(t)]||{theme:'',why:''};
 const teamName=t=>((S.st.settings.teamNames||{})[t]||'');
 const avCls=g=>g.group==='商界'?'b':g.group==='醫界'?'m':g.group==='特別貴賓'?'v':'';
 const initial=g=>esc(String(g.name).trim().slice(0,1).toUpperCase());
@@ -545,7 +550,7 @@ function vPitch(){
   </div></section>`;
 }
 function bpPrompt(t,d){
-  const m=members(t).map(g=>`${g.name}（${g.company}）`).join('、');
+  const m=members(gT(t)).map(g=>`${g.name}（${g.company}）`).join('、');
   const lines=BPF.map(f=>`【${f[1]}】\n${(d[f[0]]||'（未填）').trim()}`).join('\n\n');
   return `你是一位擅長募資簡報的創業顧問。請根據以下商業模式資料，用繁體中文產出一份 12 頁的 Pitch Deck，敘事主軸為「問題 → 機會 → 解決方案 → 案例」。
 
@@ -553,34 +558,35 @@ function bpPrompt(t,d){
 頁序：1 封面與一句話、2 痛點現況、3 不解決有多嚴重、4 為什麼是現在、5 解決方案、6 產品第一個入口、7 市場規模（小錢×大數字計算式）、8 商業模式與單位經濟、9 成長與切入點、10 競爭與 Why us、11 財務預測與里程碑、12 團隊與 Ask（最後放 QR code 位置）。
 要求：每頁只傳達一個核心訊息；用關鍵字＋數字；數字若是推估請標註「推估」；把 AI 如何重組流程講具體。最後另附一份 5 分鐘上台講稿。
 
-組別：第 ${t} 桌${teamName(t)?'「'+teamName(t)+'」':''}
+組別：${gL(t)}${teamName(t)?'「'+teamName(t)+'」':''}
 成員：${m}
 
 ${lines}`;
 }
 function vBP(){
   const ts=tables(),meG=S.me&&S.me!=='ADMIN'?G(S.me):null;
-  const t=S.bpTable||(meG?meG.table:ts[0]);S.bpTable=t;
-  const bp=S.st.bps[t]||{data:{},files:[]},d=bp.data||{},can=S.me==='ADMIN'||(meG&&meG.table==t);
-  const tv=S.st.votes||{},vmax=Math.max(1,...Object.values(tv));
+  const t=S.bpTable||(meG?meG.table:ts[0]);S.bpTable=t;const grp=S.bpGroup==='B'?'B':'A',k=GK(t,grp),gs=groups();
+  const bp=S.st.bps[k]||{data:{},files:[]},d=bp.data||{},can=S.me==='ADMIN'||(meG&&meG.table==t);
+  const tv=S.st.votes||{};
   const view=S.bpView||'form';
   const field=f=>`<div class="f ${['industry','pain','solution','ai','model','finance'].includes(f[0])?'full':''}"><label for="bp_${f[0]}">${f[1]}</label><textarea id="bp_${f[0]}" data-bp="${f[0]}" ${can?'':'readonly'} placeholder="${esc(f[3]||'')}" ${f[0]==='name'?'style="min-height:56px"':''}>${esc(d[f[0]]||'')}</textarea><div class="hint">${f[2]}</div></div>`;
   const cv=(k,cls)=>{const f=BPF.find(x=>x[0]===k);return `<div class="${cls}"><b>${f[1]}</b>${esc(d[k]||'—')}</div>`};
   return `<section class="sec"><div class="latin small">15:20・BUSINESS MODEL STUDIO</div><h2 style="margin-top:10px">商業模式 BP 工作坊</h2><p class="lead">每組照著框架填，系統會整理成一頁 BP 與商業模式畫布，再幫你產生 AI 提示詞，貼到 Claude、ChatGPT 或 Gamma 就能生成完整 Pitch Deck。做好的簡報記得上傳回來。</p>
   <a href="bp_poster.jpg?v=1" target="_blank" rel="noopener" style="display:block;margin:18px 0 16px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"><img src="bp_poster.jpg?v=1" alt="商業模式 BP 討論海報" loading="lazy" style="display:block;width:100%;height:auto"></a><p class="small muted" style="margin:-6px 0 16px">點圖可放大看完整海報。</p>
-  <div class="tabs" role="tablist">${ts.map(x=>`<button role="tab" class="${x==t?'on':''}" data-bpt="${x}">第 ${x} 桌${teamName(x)?'・'+esc(teamName(x)):''}</button>`).join('')}</div>
-  <div class="panel"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><div class="muted small">第 ${t} 桌・${esc(themeOf(t).theme)}</div><h3 style="font-size:24px">${teamName(t)?esc(teamName(t)):'尚未命名'}</h3><div class="small muted">${bp.ts?`最後更新：${esc(String(bp.ts).slice(5,16).replace('T',' '))}${G(bp.by)?'・'+esc(G(bp.by).name):''}`:'還沒有內容'}</div></div>
-   <div class="row" style="flex-wrap:wrap"><button class="btn sm ${view==='form'?'solid':''}" data-bpv="form">填寫框架</button><button class="btn sm ${view==='out'?'solid':''}" data-bpv="out">產出 BP</button><button class="btn sm ghost" data-act="stage" data-t="${t}">投放這組簡報</button></div></div>
-   ${can?`<div class="row" style="margin-top:14px;flex-wrap:wrap"><input id="tn" maxlength="24" placeholder="自訂組名，例如：代謝英雄聯盟" value="${esc(teamName(t))}" style="max-width:320px"><button class="btn sm" data-act="teamname" data-t="${t}">儲存組名</button></div>`:`<p class="banner">${S.me?'你可以瀏覽這一組，只有同桌成員能編輯。':'登入後，同桌成員就能一起編輯這份 BP。'}</p>`}
+  <div class="tabs" role="tablist">${ts.map(x=>`<button role="tab" class="${x==t?'on':''}" data-bpt="${x}">第 ${x} 桌</button>`).join('')}</div>
+  <div class="tabs" role="tablist" style="margin-top:-6px">${['A','B'].map(x=>`<button role="tab" class="${x===grp?'on':''}" data-bpg="${x}">${x} 組${teamName(GK(t,x))?'・'+esc(teamName(GK(t,x))):''}</button>`).join('')}</div>
+  <div class="panel"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><div class="muted small">${gL(k)}・${esc(themeOf(t).theme)}</div><h3 style="font-size:24px">${teamName(k)?esc(teamName(k)):'尚未命名'}</h3><div class="small muted">${bp.ts?`最後更新：${esc(String(bp.ts).slice(5,16).replace('T',' '))}${G(bp.by)?'・'+esc(G(bp.by).name):''}`:'還沒有內容'}</div></div>
+   <div class="row" style="flex-wrap:wrap"><button class="btn sm ${view==='form'?'solid':''}" data-bpv="form">填寫框架</button><button class="btn sm ${view==='out'?'solid':''}" data-bpv="out">產出 BP</button><button class="btn sm ghost" data-act="stage" data-t="${k}">投放這組簡報</button></div></div>
+   ${can?`<div class="row" style="margin-top:14px;flex-wrap:wrap"><input id="tn" maxlength="24" placeholder="自訂組名，例如：代謝英雄聯盟" value="${esc(teamName(k))}" style="max-width:320px"><button class="btn sm" data-act="teamname" data-t="${k}">儲存組名</button></div>`:`<p class="banner">${S.me?'你可以瀏覽這一組，只有同桌成員能編輯。':'登入後，同桌成員就能一起編輯這份 BP（A、B 組各一份）。'}</p>`}
    <div class="hair"></div>
-   ${view==='form'?`<div class="fw">${BPF.map(field).join('')}</div>${can?`<div class="row" style="margin-top:18px;justify-content:flex-end;gap:10px;flex-wrap:wrap"><span class="small muted" id="bpst"></span><button class="btn solid" data-act="savebp" data-t="${t}">儲存 BP</button></div>`:''}`:
+   ${view==='form'?`<div class="fw">${BPF.map(field).join('')}</div>${can?`<div class="row" style="margin-top:18px;justify-content:flex-end;gap:10px;flex-wrap:wrap"><span class="small muted" id="bpst"></span><button class="btn solid" data-act="savebp" data-t="${k}">儲存 ${grp} 組 BP</button></div>`:''}`:
    `<div class="canvas">${cv('name','c-wide')}${cv('customer','c1 c-tall')}${cv('pain','c2')}${cv('solution','c2')}${cv('whynow','c2')}${cv('ai','c2')}${cv('market','c2')}${cv('model','c3')}${cv('moat','c2')}${cv('gtm','c3')}${cv('milestone','c2')}${cv('finance','c3')}${cv('team','c1')}${cv('ask','c-wide')}${cv('industry','c-wide')}</div>
-    <div class="hair"></div><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><h3>AI 提示詞：一鍵生成 Pitch Deck</h3><button class="btn solid" data-act="copyprompt" data-t="${t}">複製 AI 提示詞</button></div><pre class="prompt" id="pp">${esc(bpPrompt(t,d))}</pre>`}
+    <div class="hair"></div><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><h3>AI 提示詞：一鍵生成 Pitch Deck</h3><button class="btn solid" data-act="copyprompt" data-t="${k}">複製 AI 提示詞</button></div><pre class="prompt" id="pp">${esc(bpPrompt(k,d))}</pre>`}
   </div>
   <div class="grid g2" style="margin-top:16px">
-   <div class="panel"><h3>上傳簡報</h3><p class="small muted">PDF、PPTX、Keynote 都可以，上限約 25MB。檔案存在主辦方的 Google 雲端硬碟。</p>
+   <div class="panel"><h3>上傳 ${grp} 組簡報</h3><p class="small muted">PDF、PPTX、Keynote 都可以，上限約 25MB。檔案存在主辦方的 Google 雲端硬碟。</p>
     ${(bp.files||[]).length?`<ul class="list">${bp.files.map(f=>`<li>${/^https:\/{2}/.test(f.url)?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>`:esc(f.name)} <span class="small muted">${G(f.by)?esc(G(f.by).name):''}</span></li>`).join('')}</ul>`:'<div class="empty">尚未上傳</div>'}
-    ${can?`<div class="row" style="margin-top:12px;flex-wrap:wrap"><input type="file" id="bpf" accept=".pdf,.ppt,.pptx,.key,.png,.jpg,.jpeg"><button class="btn" data-act="upload" data-t="${t}">上傳</button></div>`:''}</div>
+    ${can?`<div class="row" style="margin-top:12px;flex-wrap:wrap"><input type="file" id="bpf" accept=".pdf,.ppt,.pptx,.key,.png,.jpg,.jpeg"><button class="btn" data-act="upload" data-t="${k}">上傳</button></div>`:''}</div>
    <div class="panel"><h3>BP 講評環節</h3><p class="small muted">各組上台 Demo 後，由兩位講評者給予回饋。</p><div class="row" style="align-items:flex-start;gap:14px;margin-top:16px"><div class="av" style="width:52px;height:52px;font-size:21px">黃</div><div style="flex:1;min-width:0"><div><b style="font-size:17px">黃冠華</b> <span class="muted small">Sunny</span></div><div class="gold small" style="margin-top:2px">旭榮集團 執行董事</div><ul class="list" style="margin-top:6px"><li>2017 年創辦識富天使會，打造全台具代表性的天使投資社群</li><li>帶領旭榮集團推動 AI 與數位轉型，獲 2026 年《商業周刊》AI 創新百強銀質獎</li></ul></div></div><div class="hair"></div><div class="row" style="align-items:flex-start;gap:14px;margin-top:16px"><div class="av" style="width:52px;height:52px;font-size:21px">E</div><div style="flex:1;min-width:0"><div><b style="font-size:17px">邱彥錡</b> <span class="muted small">Edgar</span></div><div class="gold small" style="margin-top:2px">SparkLabs Taiwan 共同創辦人暨管理合夥人</div><ul class="list" style="margin-top:6px"><li>Whoscall 創始團隊成員，被 Naver 收購後成為 Naver 海外事業群最年輕的區域負責人</li><li>2018 年創立 SparkLabs Taiwan，已投資培育超過 80 家台灣新創走向國際</li></ul></div></div></div>
    <div class="panel votes"><h3>Demo 人氣投票</h3><p class="small muted">每人一票，可改投；不能投自己這桌。${S.st.myVote?`你目前投給第 ${S.st.myVote} 桌。`:''}</p>
     ${(()=>{const top=ts.filter(x=>(tv[x]||0)>0).sort((a,b)=>(tv[b]||0)-(tv[a]||0)||a-b).slice(0,2);const md=['🏆','🥈'],lb=['冠軍','亞軍'];return top.length?`<div class="grid" style="gap:10px;margin:14px 0 18px">${top.map((x,i)=>`<div class="row" style="gap:14px;padding:${i?'10px 14px':'14px 16px'};border-radius:16px;border:1px solid ${i?'var(--line)':'var(--line2)'};background:${i?'rgba(255,255,255,.03)':'rgba(226,191,115,.12)'}"><span style="font-size:${i?28:40}px;line-height:1">${md[i]}</span><div style="flex:1;min-width:0"><div class="small ${i?'muted':'gold'}" style="letter-spacing:.2em">${lb[i]}</div><b style="font-size:${i?16:20}px">第 ${x} 桌${teamName(x)?'・'+esc(teamName(x)):''}</b></div><span class="${i?'muted':'gold'}">${tv[x]} 票</span></div>`).join('')}</div>`:'<p class="muted" style="margin:14px 0 18px">還沒有人投票，快投下你的一票！</p>'})()}
@@ -655,12 +661,12 @@ function openStage(t){
 }
 function drawStage(){
   const ov=$('#stageov');if(!ov)return;ov.dataset.layout=ST.layout;
-  const t=ST.t,u=deckUrl(t),name=teamName(t)||themeOf(t).theme;
-  $('#stmain').innerHTML=u?`<iframe src="${esc(u)}" title="第 ${t} 組簡報" allow="fullscreen" allowfullscreen></iframe>`:
-   `<div class="stage-empty"><div class="latin">THE GRAND LION</div><h2 class="gold" style="margin:14px 0">第 ${t} 組・${esc(name)}</h2><p class="muted">這組還沒上傳簡報。可以貼上 Google 簡報／雲端連結投放，或改用電腦的簡報軟體播放，在講者手機打開「講者計時畫面」看時間。</p><div class="row" style="max-width:560px;margin:16px auto 0"><input id="sturl" placeholder="貼上簡報連結（https:\/\/…）"><button class="btn" data-act="sturl">投放</button></div></div>`;
-  const ts=tables();
+  const t=ST.t,u=deckUrl(t),name=teamName(t)||themeOf(t).theme,lbl=gL(t);
+  $('#stmain').innerHTML=u?`<iframe src="${esc(u)}" title="${lbl}簡報" allow="fullscreen" allowfullscreen></iframe>`:
+   `<div class="stage-empty"><div class="latin">THE GRAND LION</div><h2 class="gold" style="margin:14px 0">${lbl}・${esc(name)}</h2><p class="muted">這組還沒上傳簡報。可以貼上 Google 簡報／雲端連結投放，或改用電腦的簡報軟體播放，在講者手機打開「講者計時畫面」看時間。</p><div class="row" style="max-width:560px;margin:16px auto 0"><input id="sturl" placeholder="貼上簡報連結（https:\/\/…）"><button class="btn" data-act="sturl">投放</button></div></div>`;
+  const ts=groups();
   $('#stside').innerHTML=`<div class="latin small" style="letter-spacing:.3em">THE GRAND LION</div>
-   <div class="muted small" style="margin-top:14px">第 ${t} 組</div><div class="serif" style="font-size:18px;line-height:1.3">${esc(name)}</div>
+   <div class="muted small" style="margin-top:14px">${lbl}</div><div class="serif" style="font-size:18px;line-height:1.3">${esc(name)}</div>
    <div class="st-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle id="starc" cx="60" cy="60" r="52" fill="none" stroke="#e2bf73" stroke-width="6" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div id="stbig" class="st-big">5:00</div></div>
    <div class="st-btns"><button class="btn solid" data-act="stgo" id="stgo">開始</button><button class="btn sm ghost" data-act="streset">重設</button><button class="btn sm ghost" data-act="stadd">＋1 分</button></div>
    <div class="st-btns"><button class="btn sm" data-act="stprev" ${ts.indexOf(t)<=0?'disabled':''}>← 上一組</button><button class="btn sm" data-act="stnext" ${ts.indexOf(t)>=ts.length-1?'disabled':''}>下一組 →</button></div>
@@ -680,7 +686,7 @@ function tickStage(){
   const g=$('#stgo');if(g)g.textContent=ST.running?'暫停':(ST.remain<ST.dur?'繼續':'開始');const g2=$('#stgo2');if(g2)g2.textContent=ST.running?'❚❚':'▶︎';
 }
 function stAct(a){
-  const now=Date.now(),ts=tables();
+  const now=Date.now(),ts=groups();
   if(a==='stgo'){if(ST.running){ST.remain=(ST.end-now)/1000;ST.running=false}else{ST.end=now+ST.remain*1000;ST.running=true}}
   if(a==='streset'){ST.running=false;ST.remain=ST.dur}
   if(a==='stadd'){if(ST.running)ST.end+=60000;else ST.remain+=60}
@@ -697,7 +703,7 @@ function openClock(){
   const pull=async()=>{try{if(GAS){const r=await api('getStage');cs=r?{t:r.t,dur:r.dur,running:r.running,remain:r.left,end:Date.now()+r.left*1000}:null}else cs=conv(ls.get('gl_stage'))}catch(e){}};
   const draw=()=>{if(!$('#cbig'))return;if(!cs){$('#cbig').textContent='5:00';return}
     const sec=stLeft(cs),c=stColor(sec);$('#cbig').textContent=fmt(sec);$('#cbig').style.color=c;$('#cbig').style.opacity=sec<=0&&Date.now()%1000<500?.45:1;
-    $('#cgrp').textContent=`第 ${cs.t} 組・${teamName(cs.t)||themeOf(cs.t).theme}`;$('#cst').textContent=cs.running?(sec<=0?'時間到':'進行中'):'暫停中'};
+    $('#cgrp').textContent=`${gL(cs.t)}・${teamName(cs.t)||themeOf(cs.t).theme}`;$('#cst').textContent=cs.running?(sec<=0?'時間到':'進行中'):'暫停中'};
   pull();setInterval(pull,GAS?2500:800);clearInterval(S.timer);S.timer=setInterval(draw,200);
   window.addEventListener('storage',e=>{if(e.key==='gl_stage')cs=conv(ls.get('gl_stage'))});
 }
@@ -775,7 +781,7 @@ function openTimer(min){
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-close],[data-act],[data-person],[data-seat],[data-open-table],[data-need],[data-bpt],[data-bpv],[data-bp]');
+  const t=e.target.closest('[data-close],[data-act],[data-person],[data-seat],[data-open-table],[data-need],[data-bpt],[data-bpg],[data-bpv],[data-bp]');
   if(!t)return;
   if(t.dataset.close!==undefined&&(e.target===t||t.tagName==='BUTTON'||t.tagName==='A')){$('#layer').innerHTML='';clearInterval(S.timer);return}
   if(t.dataset.close!==undefined)return;
@@ -784,6 +790,7 @@ document.addEventListener('click',async e=>{
   if(t.dataset.need){needDialog(t.dataset.need,t.dataset.res);return}
   if(t.dataset.openTable!==undefined){S.openTable=t.dataset.openTable?Number(t.dataset.openTable):null;if(route()==='tables')render();return}
   if(t.dataset.bpt){S.bpTable=Number(t.dataset.bpt);render();return}
+  if(t.dataset.bpg){S.bpGroup=t.dataset.bpg;render();return}
   if(t.dataset.bpv){S.bpView=t.dataset.bpv;render();return}
   if(t.dataset.bp&&t.tagName==='A'){S.bpTable=Number(t.dataset.bp);return}
   const a=t.dataset.act;if(!a)return;
@@ -792,7 +799,7 @@ document.addEventListener('click',async e=>{
   if(a==='pwdlg')return pwDialog();
   if(a==='logout'){S.token=null;S.me=null;ls.set('gl_token',null);await refresh(true);return}
   if(a==='timer')return openTimer(Number(t.dataset.min));
-  if(a==='stage')return openStage(Number(t.dataset.t)||tables()[0]);
+  if(a==='stage')return openStage(Number(t.dataset.t)||groups()[0]);
   if(/^st(go|reset|add|next|prev|layout)$/.test(a))return stAct(a);
   if(a==='sturl'){const v=$('#sturl').value.trim();if(!/^https:\/{2}/.test(v))return toast('請貼上 https 開頭的連結');ST.url[ST.t]=v.replace(/\/edit.*$/,'/preview');drawStage();return}
   if(a==='clockinfo'){const u=((window.APPURL||S.st.url)||'')?(window.APPURL||S.st.url)+'?view=clock':'（部署後的網址）?view=clock';$('#layer').innerHTML=`<div class="ov" data-close="1" style="justify-content:center;align-items:center"><div class="panel" style="width:min(520px,92vw)"><h3>講者計時畫面</h3><p class="muted">在講者的手機或平板打開這個網址，畫面只有大大的倒數，會跟投放模式同步（投放電腦要用管理員登入）。</p><pre class="prompt">${esc(u)}</pre><div class="row" style="justify-content:flex-end;margin-top:12px">${(window.APPURL||S.st.url)?`<button class="btn" data-act="copyclock">複製網址</button>`:''}<button class="btn ghost" data-close="1">關閉</button></div></div></div>`;return}
