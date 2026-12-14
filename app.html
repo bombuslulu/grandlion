@@ -818,8 +818,12 @@ render();drawWho();
 if(window.VIEW==='clock'||location.hash==='#clock')openClock();
 refresh(true);
 if(GAS)setInterval(()=>{if(!document.hidden)refresh(false)},30000);
-/* 網站改版時，已開著的頁面跳出「重新整理」提示 */
-(()=>{let base=null;const chk=async()=>{if(document.hidden)return;try{const r=await fetch('app.html?v='+Date.now(),{method:'HEAD',cache:'no-store'});const k=r.headers.get('etag')||r.headers.get('last-modified');if(!k)return;if(base===null){base=k;return}if(k!==base&&!$('#updbar')){const b=document.createElement('button');b.id='updbar';b.className='btn solid';b.textContent='網站有更新，點這裡看最新版';b.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.5)';b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};if(location.hostname.endsWith('github.io')){chk();setInterval(chk,20000)}})();
+/* 網站改版時，已開著的頁面在沒在操作時自動換成新版（保留捲動位置） */
+(()=>{try{const y=Number(sessionStorage.getItem('gl_y'));sessionStorage.removeItem('gl_y');if(y)setTimeout(()=>window.scrollTo(0,y),400)}catch(e){}
+let base=null,pend=false;const idle=()=>{const ae=document.activeElement;return !S.uploading&&!S.dirty&&!$('#layer').innerHTML.trim()&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))};
+const go=()=>{if(!idle())return;try{sessionStorage.setItem('gl_y',String(Math.round(window.scrollY)))}catch(e){}location.reload()};
+const chk=async()=>{if(pend){go();return}if(document.hidden)return;try{const r=await fetch('app.html?v='+Date.now(),{method:'HEAD',cache:'no-store'});const k=r.headers.get('etag')||r.headers.get('last-modified');if(!k)return;if(base===null){base=k;return}if(k!==base){pend=true;go()}}catch(e){}};
+if(location.hostname.endsWith('github.io')){chk();setInterval(chk,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}})();
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
