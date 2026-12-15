@@ -207,7 +207,7 @@ const GROUPS=['特別貴賓','PR99','商界','醫界'];
 const AGENDA=[
  ['13:15','13:45','與會者報到','掃描 QR code 進站，找到自己的座位，先看看同桌夥伴的背景。'],
  ['13:45','14:00','開場 Opening','主持人：Lion 老獅 × 白袍人生學院 張益豪'],
- ['14:00','15:00','公司 AI 轉型的進程，以及我在 AI 時代對經營者的看見','主講：識富天使會聯合創始人 黃冠華 Sunny','sunny'],
+ ['14:00','15:00','AI 越快，你要更慢！','主講：識富天使會聯合創始人 黃冠華 Sunny','sunny'],
  ['15:00','15:10','中場休息',''],
  ['15:10','15:25','組合討論模式導讀＋實戰 Pitch 演示','Lulu 先上台實際演示自己的 Pitch Deck（5 分鐘），再拆解撰寫技巧與分組規則。','pitch'],
  ['15:25','16:25','商業模式組合討論（60 分鐘）','每組選出一個代表產業與實際營運個案，融入 Sunny 的 AI 主題，用 AI 產出完整 Pitch Deck。','bp'],
@@ -510,15 +510,24 @@ function vAgenda(){
   <div class="panel" style="margin:6px 0 18px"><h3>Demo 現場：簡報投放模式</h3><p class="muted small">投影幕左邊放各組上傳的簡報，右邊是不擋畫面的倒數側欄（也可切成可拖曳的浮動小計時）。講者另外用手機或平板打開「講者計時畫面」，就能邊講邊看時間。</p><div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn solid" data-act="stage">開啟簡報投放模式</button><button class="btn" data-act="clockinfo">講者計時畫面怎麼開</button></div></div>
   <div class="ag panel">${AGENDA.map(a=>{const on=ed===today&&hm>=toM(a[0])&&hm<toM(a[1]);return `<div class="it ${on?'now':''}"><div class="tm">${a[0]}<span class="muted" style="font-size:18px"> – ${a[1]}</span></div><div><h3>${esc(a[2])}</h3>${a[3]?`<p class="muted">${esc(a[3])}</p>`:''}${a[4]?`<a class="small" href="#${a[4]}">前往相關頁面 →</a>`:''}</div></div>`}).join('')}</div></section>`;
 }
+/* 主講內容導讀（後台沒填「闊界主題講堂內容」時顯示） */
+const SUNNY_TALK=`<p class="gold small" style="letter-spacing:.15em">主題</p><p style="font-family:'Noto Serif TC',serif;font-size:22px;margin-top:6px">AI 越快，你要更慢！</p>
+<p style="margin-top:10px;line-height:1.8">這場演講呼應 Sunny 2026 年的新書《變動下的思考：AI 越快，你更要慢》。當大家都在比誰導入 AI 比較快，Sunny 想提醒經營者：工具會越來越快，但方向、判斷與承擔結果，還是要靠人沉澱後的思考。「慢」不是拖延，是在加速之前先想清楚。</p>
+<div class="gold small" style="margin-top:16px;letter-spacing:.15em">導讀三個看點</div>
+<ol class="list"><li><b>轉型難在文化，不在工具</b><br><span class="muted">旭榮是少數設立「AI 長」的傳產企業，用 AI 種子人才培訓與跨部門機制，讓 AI 走進日常決策。真正的關鍵是團隊能不能建立新的共識。</span></li>
+<li><b>決策不能外包給 AI</b><br><span class="muted">AI 可以幫你算得更快，但最後承擔結果的是人。判斷力與價值觀，才是企業的核心。</span></li>
+<li><b>從英雄式領導走向「共治」</b><br><span class="muted">Sunny 談自己這十年的轉變：領導的重心從效率與執行，轉向培育人才與組織文化，讓團隊不必只靠一個人撐。</span></li></ol>
+<div class="gold small" style="margin-top:16px;letter-spacing:.15em">延伸閱讀</div>
+<p style="margin-top:6px;line-height:1.8">《變動下的思考：AI 越快，你更要慢》（2026）、《讓別人贏：在人生多重角色中，55 個修煉與覺察的智慧》（商業周刊，2022）</p>`;
 function vSunny(){
   const st=S.st,c=st.settings.sunny||'',qs=[...st.qs].sort((a,b)=>b.likes-a.likes);
   return `<section class="sec"><div class="grid g2" style="align-items:start">
-  <div><div class="latin small">KEYNOTE・14:00</div><div class="gold" style="font-family:'Noto Serif TC',serif;font-size:20px;margin-top:6px;letter-spacing:.12em">闊界主題講堂</div><h2 style="margin-top:10px">公司 AI 轉型的進程，<br>以及我在 AI 時代對於經營者的看見</h2>
+  <div><div class="latin small">KEYNOTE・14:00</div><div class="gold" style="font-family:'Noto Serif TC',serif;font-size:20px;margin-top:6px;letter-spacing:.12em">闊界主題講堂</div><h2 style="margin-top:10px">AI 越快，<br>你要更慢！</h2><p class="muted" style="margin-top:8px">呼應 Sunny 2026 年新書《變動下的思考：AI 越快，你更要慢》</p>
    <div class="row" style="margin-top:20px"><div class="av" style="width:64px;height:64px;font-size:26px">黃</div><div><h3>黃冠華 Sunny</h3><div class="muted">旭榮集團 執行董事</div></div></div>
    <div class="panel" style="margin-top:20px"><h3>關於 Sunny</h3><div class="gold small" style="margin-top:16px;letter-spacing:.15em">一、現職</div><ul class="list"><li>旭榮集團 執行董事</li><li>常州旭榮針織印染有限公司 董事長</li><li>識富天使會 聯合創始人</li><li>遠見雜誌專欄作家</li><li>作家</li></ul><div class="gold small" style="margin-top:16px;letter-spacing:.15em">二、經歷</div><ul class="list"><li>傑出大陸台商獎 接班傳承獎</li><li>亞洲未來領袖獎－負責任企業非凡領袖獎，創新領袖獎</li><li>中國紡織十大傑出人物</li></ul><div class="gold small" style="margin-top:16px;letter-spacing:.15em">三、學歷</div><ul class="list"><li>臺灣大學、復旦大學雙 EMBA</li><li>英國愛丁堡大學訓練與發展管理碩士</li><li>臺灣輔仁大學織品服裝學系</li></ul><div class="gold small" style="margin-top:16px;letter-spacing:.15em">四、專業領域</div><ul class="list"><li>供應鏈管理</li><li>跨國企業組織架構</li><li>天使投資（品牌、lifestyle、平台經濟）</li><li>企業教練</li><li>跨文化人力資源管理</li><li>創意思考及方法論</li></ul><div class="gold small" style="margin-top:16px;letter-spacing:.15em">五、簡述</div><p style="margin-top:10px;line-height:1.8">黃冠華（Sunny）於 2002 年加入家族企業【旭榮集團】，以「共治」理念推動企業傳承與組織轉型，透過國際化布局及集團營運體系建構，帶領企業版圖拓展至亞洲、美洲及非洲等，員工橫跨 14 個國籍與多元文化，成為台灣紡織成衣產業具代表性的國際化領導製造商。</p><p style="margin-top:10px;line-height:1.8">近年來，Sunny 積極引領集團推動數位轉型、人工智慧（AI）創新應用及永續發展，深化智慧製造與綠色智能供應鏈建構，帶領旭榮集團接連獲得多項國內重要獎項肯定，包括 2026 年《商業周刊》AI 創新百強銀質獎、《遠見》ESG 企業永續獎低碳營運楷模獎，及 2025 年的 IT Matters Awards 數位轉型獎及金恆獎金獎，展現其推動企業智慧化、數位創新與永續轉型的具體成果。</p><p style="margin-top:10px;line-height:1.8">在企業經營之外，Sunny 亦致力於深耕台灣新創生態圈，於 2017 年創辦【識富天使會】，打造全台具代表性的天使投資社群，串聯企業、投資人與新創團隊，促進跨領域資源整合與創新合作，為台灣新創產業發展注入更多動能。</p></div>
   </div>
-  <div class="panel"><h3>主講內容</h3>${c?c.split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join(''):'<div class="empty">主講完整內容將於會前補上。</div>'}
-   <div class="hair"></div><h3>聽講時帶著這三個問題，分組時直接放進 BP</h3><ol class="list"><li>你們代表產業裡，哪一個流程最該被 AI 重組？</li><li>誰是推動者？老闆要親自拍板的是哪一件事？</li><li>導入後 90 天內，第一個可以量化的成果是什麼？</li></ol></div>
+  <div class="panel"><h3>主講內容</h3>${c?c.split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join(''):SUNNY_TALK}
+   <div class="hair"></div><h3>聽講時帶著這三個問題，分組時直接放進 BP</h3><ol class="list"><li>你們代表產業裡，哪一個流程最該交給 AI 加速？哪一個判斷一定要留給人慢慢想？</li><li>導入 AI 之前，團隊要先建立什麼共識？老闆要親自拍板的是哪一件事？</li><li>導入後 90 天內，第一個可以量化的成果是什麼？</li></ol></div>
   </div>
   <div class="panel" style="margin-top:18px"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h3>提問牆</h3><span class="small muted">按讚多的問題優先回答</span></div>
    <div class="row" style="margin-top:12px"><input id="qa" maxlength="300" placeholder="${S.me?'寫下你想問 Sunny 的問題':'登入後即可提問'}" ${S.me?'':'disabled'}><button class="btn solid" data-act="ask" ${S.me?'':'disabled'}>送出</button></div>
