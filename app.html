@@ -300,7 +300,7 @@ const teamName=t=>((S.st.settings.teamNames||{})[t]||'');
 const avCls=g=>g.group==='商界'?'b':g.group==='醫界'?'m':g.group==='特別貴賓'?'v':'';
 const initial=g=>g.p&&/^[-\w]{10,}$/.test(g.p.av||'')?`<img src="${phThumb(g.p.av,240)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:esc(String(g.name).trim().slice(0,1).toUpperCase());
 /* 換頭像：本人或管理員；裁成正方形 512px 再上傳 */
-const avBtn=(code,cls)=>`<label class="btn sm ${cls||'ghost'}" style="cursor:pointer">換頭像<input type="file" accept="image/*" hidden onchange="avUpload(this,'${esc(code)}')"></label>`;
+const avBtn=(code,cls)=>`<label class="btn sm ${cls||'ghost'}" style="cursor:pointer">換頭像<input type="file" accept="image/*" hidden data-av="${esc(code)}"></label>`;
 async function avUpload(inp,code){const f=inp.files&&inp.files[0];if(!f)return;S.uploading=true;toast('頭像上傳中…');let url;
  try{url=URL.createObjectURL(f);const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('這張照片讀不出來，請改用 JPG 或 PNG'));i.src=url});
   const w=img.naturalWidth,h=img.naturalHeight,s=Math.min(w,h),n=Math.min(512,s),c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(img,(w-s)/2,(h-s)/2,s,s,0,0,n,n);
@@ -861,6 +861,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='q'){const b=$('#sugg button');if(b)b.click()}
 });
 document.addEventListener('change',async e=>{
+  if(e.target.dataset.av){avUpload(e.target,e.target.dataset.av);return}
   if(e.target.dataset.settable){try{await api('adminSetTable',e.target.dataset.settable,Number(e.target.value));toast('已更新桌次');S.dirty=false;await refresh(true)}catch(err){toast(err.message)}}
 });
 document.addEventListener('focusout',e=>{if(e.target.id==='q')setTimeout(()=>{const b=$('#sugg');if(b&&!b.contains(document.activeElement))b.hidden=true},200)});
