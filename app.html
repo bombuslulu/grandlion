@@ -325,13 +325,21 @@ const MCATS=[
  ['合作夥伴',/合作|夥伴|聯名|異業|策略/]
 ];
 const mcats=s=>MCATS.filter(c=>c[1].test(s)).map(c=>c[0]);
-const mStop=new Set(['與企','與醫','合作','夥伴','提供','經驗','資源','觀點','專業','服務','相關','方案']);
+const mStop=new Set(['與企','與醫','合作','夥伴','提供','經驗','資源','觀點','專業','服務','相關','方案','健康']);
 const mOverlap=(a,b)=>{const A=bigrams(a),B=bigrams(b);let n=0;A.forEach(x=>{if(B.has(x)&&!mStop.has(x))n++});return n};
 /* 「醫療與企業客戶」拆成「醫療客戶」「企業客戶」分開配 */
 function mSplit(need){const parts=String(need).split(/與|、|和|及|[\/]/).map(s=>s.trim()).filter(Boolean);if(parts.length<2)return [need];const last=parts[parts.length-1];const c=MCATS.find(c=>c[1].test(last));const kw=c?(last.match(c[1])||[''])[0]:'';return parts.map(p=>!kw||mcats(p).includes(c[0])?p:p+kw)}
-function mScore(need,offer,o){const nc=mcats(need),ov=mOverlap(need,offer);if(!nc.length||(nc.length===1&&nc[0]==='合作夥伴'))return ov>=2?ov:0;const oc=mcats(offer);if(!oc.includes(nc[0]))return 0;return 10+ov*2+nc.slice(1).filter(c=>oc.includes(c)).length*3+(nc[0]==='醫療專業'&&o&&o.group==='醫界'?2:0)}
+/* 找「企業／醫療院所客戶」這種 B2B 需求，只配真正能帶到決策者的管道（醫師社群、診所網絡、企業主社群），不配病患、家庭、高資產個人客群 */
+const mB2B=/企業|院所|診所|醫療|醫師|機構|新創/,mB2C=/病患|病人|家長|家庭|親子|女性|旅客|高資產|高端|在地|會員|VIP/i;
+const mChMed=/醫師(社群|人脈|與診所|共學)|診所網絡|醫療網絡/,mChBiz=/企業主|企業(社群|人脈|網絡)|商會|協會|共學社群/;
+function mScore(need,offer,o){const nc=mcats(need),ov=mOverlap(need,offer);if(!nc.length||(nc.length===1&&nc[0]==='合作夥伴'))return ov>=2?ov:0;const oc=mcats(offer);if(!oc.includes(nc[0]))return 0;if(nc[0]==='資金投資'&&/Pitch/i.test(offer)&&!/募資|Pitch|簡報|資金/i.test(need))return 0;
+ if(nc[0]==='客戶通路'&&mB2B.test(need)&&!mB2C.test(need)){if(mB2C.test(offer))return 0;const med=/院所|診所|醫療|醫師/.test(need)&&mChMed.test(offer),biz=/企業|新創|機構/.test(need)&&mChBiz.test(offer);return med||biz?20+ov*2:0}
+ return 10+ov*2+nc.slice(1).filter(c=>oc.includes(c)).length*3+(nc[0]==='醫療專業'&&o&&o.group==='醫界'?2:0)}
 /* 需求→可提供（from 是需求方的需求清單，to 是對方清單）；各需求輪流取，同一人只出現一次 */
-function matchPairs(needsOf,offersOf,me){const by={};S.st.guests.forEach(o=>{if(o.code===me.code)return;needsOf(o).forEach(n=>mSplit(n).forEach(v=>offersOf(o).forEach(of=>{const sc=mScore(v,of,o);if(sc>0)(by[v]=by[v]||[]).push({n,o,of,sc})})))});
+function matchPairs(needsOf,offersOf,me,mutual,byOffer){const by={};S.st.guests.forEach(o=>{if(o.code===me.code)return;needsOf(o).forEach(n=>mSplit(n).forEach(v=>offersOf(o).forEach(of=>{const sc=mScore(v,of,o),k=byOffer?of:v;if(sc>0)(by[k]=by[k]||[]).push({n,o,of,sc})})))});
+ /* 找「策略夥伴」：對方也在找夥伴，而且要找的正好是你能提供的類別，就是雙向的策略夥伴 */
+ if(mutual){const mo=offersOf(me),moc={};mo.forEach(x=>mcats(x).forEach(c=>{if(c!=='合作夥伴'&&c!=='客戶通路'&&!moc[c])moc[c]=x}));
+  needsOf(me).filter(n=>mcats(n)[0]==='合作夥伴'&&/夥伴|策略/.test(n)).forEach(n=>S.st.guests.forEach(o=>{if(o.code===me.code)return;((o.p&&o.p.needs)||[]).forEach(on=>{if(!/夥伴/.test(on))return;const c=mcats(on).find(c=>moc[c]);if(c)(by[n]=by[n]||[]).push({n,o,of:on,mine:moc[c],mut:true,sc:15})})}))}
  const qs=Object.values(by).map(a=>a.sort((x,y)=>y.sc-x.sc));const out=[],used=new Set();let i=0;
  while(out.length<8&&qs.some(q=>q.length)){const q=qs[i++%qs.length];while(q.length){const r=q.shift();if(used.has(r.o.code))continue;used.add(r.o.code);out.push(r);break}}
  return out}
@@ -598,8 +606,8 @@ function vMe(){
   if(S.me==='ADMIN')return `<section class="sec"><div class="panel"><h2>你以管理員身份登入</h2><p class="muted">前往 <a href="#admin">管理頁</a>。</p></div></section>`;
   const g=G(S.me),p=g.p||{};
   const out=S.st.links.filter(l=>l.from===S.me),inn=S.st.links.filter(l=>l.to===S.me);
-  const top=matchPairs(()=>p.needs||[],o=>(o.p&&o.p.offers)||[],g);
-  const want=matchPairs(o=>(o.p&&o.p.needs)||[],()=>p.offers||[],g);
+  const top=matchPairs(()=>p.needs||[],o=>(o.p&&o.p.offers)||[],g,true);
+  const want=matchPairs(o=>(o.p&&o.p.needs)||[],()=>p.offers||[],g,false,true);
   const arr=a=>(a||[]).join('\n');
   return `<section class="sec"><div class="grid g2" style="align-items:start">
   <div class="panel"><div class="row"><div class="av ${avCls(g)}" style="width:60px;height:60px;font-size:24px">${initial(g)}</div><div><h2 style="font-size:28px">${esc(g.name)}${leadTag(g)}</h2><div class="muted small">${esc(g.company)}・第 ${g.table} 桌</div></div></div>
@@ -611,7 +619,7 @@ function vMe(){
    <label for="m_need">我需要的資源（每行一項）</label><textarea id="m_need" data-me>${esc(arr(p.needs))}</textarea>
    <label for="m_ct">聯絡方式（選填，會公開給與會者）</label><input id="m_ct" data-me maxlength="120" value="${esc(p.contact||'')}" placeholder="LINE ID、IG 或 Email">
    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn solid" data-act="saveme">儲存</button></div></div>
-  <div><div class="panel"><h3>為你配對的資源</h3><p class="small muted">依你填的「需要」，找出別人「可提供」中同一類、最對口的資源；每人只列一次。</p>${top.length?top.map(r=>`<div class="row" style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${esc(r.o.name)}</b> <span class="small muted">第 ${r.o.table} 桌</span><div class="small">可提供「${esc(r.of)}」<span class="muted">・對應你的「${esc(r.n)}」</span></div></div><button class="btn sm" data-need="${esc(r.o.code)}" data-res="${esc(r.of)}">連結</button></div>`).join(''):'<div class="empty">填寫「我需要的資源」後，這裡會出現配對建議。</div>'}</div>
+  <div><div class="panel"><h3>為你配對的資源</h3><p class="small muted">依你填的「需要」，找出別人「可提供」中同一類、最對口的資源；找客戶只配能帶你認識決策者的社群與網絡，找夥伴則配也在找你這類資源的人。每人只列一次。</p>${top.length?top.map(r=>`<div class="row" style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${esc(r.o.name)}</b> <span class="small muted">第 ${r.o.table} 桌</span><div class="small">${r.mut?`也在找「${esc(r.of)}」，正好是你的「${esc(r.mine)}」`:`可提供「${esc(r.of)}」`}<span class="muted">・對應你的「${esc(r.n)}」</span></div></div><button class="btn sm" data-need="${esc(r.o.code)}" data-res="${esc(r.mut?r.n:r.of)}">連結</button></div>`).join(''):'<div class="empty">填寫「我需要的資源」後，這裡會出現配對建議。</div>'}</div>
    <div class="panel" style="margin-top:16px"><h3>可能需要你的人</h3><p class="small muted">他們填的「需要」，剛好是你「可提供」的資源，主動去認識看看。</p>${want.length?want.map(r=>`<div class="row" style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${esc(r.o.name)}</b> <span class="small muted">第 ${r.o.table} 桌</span><div class="small">需要「${esc(r.n)}」<span class="muted">・你可提供「${esc(r.of)}」</span></div></div><button class="btn sm ghost" data-person="${esc(r.o.code)}">看介紹</button></div>`).join(''):'<div class="empty">填寫「我可以提供的資源」後，這裡會出現可能需要你的人。</div>'}</div>
    <div class="panel" style="margin-top:16px"><h3>有人需要你（${inn.length}）</h3>${inn.length?`<ul class="list">${inn.map(l=>{const o=G(l.from);return o?`<li><button class="chip" data-person="${esc(o.code)}">${esc(o.name)}</button> 需要你的「${esc(l.res)}」${l.note?`<div class="small muted">${esc(l.note)}</div>`:''}</li>`:''}).join('')}</ul>`:'<div class="empty">還沒有，先去認識同桌夥伴吧。</div>'}
    <div class="hair"></div><h3>我發出的連結（${out.length}）</h3>${out.length?`<ul class="list">${out.map(l=>{const o=G(l.to);return o?`<li>向 <b>${esc(o.name)}</b> 需要「${esc(l.res)}」 <button class="btn sm ghost" data-act="unlink" data-id="${esc(l.id)}">取消</button></li>`:''}).join('')}</ul>`:'<div class="empty">打開任何一位貴賓，點他的資源就能連結。</div>'}</div></div>
