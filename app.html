@@ -73,7 +73,8 @@ button.chip{cursor:pointer;min-height:36px}
 .t-特別貴賓{color:#fff;border-color:rgba(255,255,255,.6)}
 .card{display:block;width:100%;text-align:left;background:linear-gradient(160deg,rgba(26,36,80,.7),rgba(10,16,40,.7));border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;color:inherit;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-2px);border-color:var(--line2)}
-.av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:700;color:#1a1206;background:var(--goldgrad);font-size:17px}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av{overflow:hidden;width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:700;color:#1a1206;background:var(--goldgrad);font-size:17px}
 .av.b{background:linear-gradient(140deg,#c7d6ff,#5b8dff)}.av.m{background:linear-gradient(140deg,#eadcff,#9466ff)}.av.v{background:linear-gradient(140deg,#fff,#cfc7b5)}
 .row{display:flex;gap:12px;align-items:center}
 .muted{color:var(--mute)}
@@ -297,7 +298,15 @@ const groups=()=>tables().flatMap(t=>[GK(t,'A'),GK(t,'B')]);
 const themeOf=t=>(S.st.settings.themes||SEED.themes)[gT(t)]||{theme:'',why:''};
 const teamName=t=>((S.st.settings.teamNames||{})[t]||'');
 const avCls=g=>g.group==='商界'?'b':g.group==='醫界'?'m':g.group==='特別貴賓'?'v':'';
-const initial=g=>esc(String(g.name).trim().slice(0,1).toUpperCase());
+const initial=g=>g.p&&/^[-\w]{10,}$/.test(g.p.av||'')?`<img src="${phThumb(g.p.av,240)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:esc(String(g.name).trim().slice(0,1).toUpperCase());
+/* 換頭像：本人或管理員；裁成正方形 512px 再上傳 */
+const avBtn=(code,cls)=>`<label class="btn sm ${cls||'ghost'}" style="cursor:pointer">換頭像<input type="file" accept="image/*" hidden onchange="avUpload(this,'${esc(code)}')"></label>`;
+async function avUpload(inp,code){const f=inp.files&&inp.files[0];if(!f)return;S.uploading=true;toast('頭像上傳中…');let url;
+ try{url=URL.createObjectURL(f);const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('這張照片讀不出來，請改用 JPG 或 PNG'));i.src=url});
+  const w=img.naturalWidth,h=img.naturalHeight,s=Math.min(w,h),n=Math.min(512,s),c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(img,(w-s)/2,(h-s)/2,s,s,0,0,n,n);
+  const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88));if(!b)throw new Error('照片處理失敗');await api('setAvatar',code,'image/jpeg',await phB64(b));toast('頭像已更新')}
+ catch(e){toast('頭像沒換成功：'+(e.message||e))}finally{if(url)URL.revokeObjectURL(url);S.uploading=false;inp.value=''}
+ await refresh(true)}
 /* 各桌桌長（12-14 Lulu 指定）；桌長被換桌就不顯示 */
 const LEADERS={GL008:1,GL037:2,GL024:3,GL027:4,GL040:5,GL045:6,GL054:7,GL067:8};
 const isLead=g=>!!(g&&LEADERS[g.code]&&LEADERS[g.code]==g.table);
@@ -416,7 +425,7 @@ function personDrawer(code){
   const needs=(p.needs||[]).map(o=>`<span class="chip need">${esc(o)}</span>`).join('')||'<span class="muted small">尚未填寫</span>';
   const lk=l=>{const o=G(l.from===code?l.to:l.from);return o?`<li><b>${esc(o.name)}</b>${l.from===code?' 需要你的「':' 提供「'}${esc(l.res)}」${l.note?`<span class="muted">：${esc(l.note)}</span>`:''}</li>`:''};
   $('#layer').innerHTML=`<div class="ov" data-close="1"><aside class="dr" role="dialog" aria-label="${esc(g.name)} 的資料"><button class="x" data-close="1" aria-label="關閉">×</button>
-   <div class="row"><div class="av ${avCls(g)}" style="width:64px;height:64px;font-size:26px">${initial(g)}</div><div><span class="tag t-${esc(g.group)}">${esc(g.group)}</span>　<span class="muted small">第 ${g.table} 桌</span><h2 style="margin-top:6px">${esc(g.name)}${leadTag(g)}</h2>${g.en?`<div class="latin small" style="letter-spacing:.2em">${esc(g.en)}</div>`:''}</div></div>
+   <div class="row"><div class="av ${avCls(g)}" style="width:64px;height:64px;font-size:26px">${initial(g)}</div><div><span class="tag t-${esc(g.group)}">${esc(g.group)}</span>　<span class="muted small">第 ${g.table} 桌</span><h2 style="margin-top:6px">${esc(g.name)}${leadTag(g)}</h2>${g.en?`<div class="latin small" style="letter-spacing:.2em">${esc(g.en)}</div>`:''}${isMe||S.me==='ADMIN'?`<div style="margin-top:8px">${avBtn(code)}</div>`:''}</div></div>
    <p class="muted" style="margin-top:12px">${esc(g.company)}</p>
    <p class="quote" style="margin:18px 0">${esc(p.intro||'')}</p>
    <h3>個人優勢</h3><ul class="list">${(p.strengths||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
@@ -612,7 +621,7 @@ function vMe(){
   const want=matchPairs(o=>(o.p&&o.p.needs)||[],()=>p.offers||[],g,false,true);
   const arr=a=>(a||[]).join('\n');
   return `<section class="sec"><div class="grid g2" style="align-items:start">
-  <div class="panel"><div class="row"><div class="av ${avCls(g)}" style="width:60px;height:60px;font-size:24px">${initial(g)}</div><div><h2 style="font-size:28px">${esc(g.name)}${leadTag(g)}</h2><div class="muted small">${esc(g.company)}・第 ${g.table} 桌</div></div></div>
+  <div class="panel"><div class="row"><div class="av ${avCls(g)}" style="width:60px;height:60px;font-size:24px">${initial(g)}</div><div><h2 style="font-size:28px">${esc(g.name)}${leadTag(g)}</h2><div class="muted small">${esc(g.company)}・第 ${g.table} 桌</div><div style="margin-top:8px">${avBtn(g.code)}</div></div></div>
    <div class="hair"></div><h3>我的資料</h3><p class="small muted">預先填好的內容是 AI 依你的公司與職稱推估，請改成你自己的版本。每行一項。</p>
    <label for="m_intro">一句話介紹</label><textarea id="m_intro" data-me maxlength="200" style="min-height:64px">${esc(p.intro||'')}</textarea>
    <label for="m_str">個人優勢（每行一項）</label><textarea id="m_str" data-me>${esc(arr(p.strengths))}</textarea>
