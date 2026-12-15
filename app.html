@@ -433,12 +433,12 @@ function pwDialog(){
   $('#pf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('.solid');const n1=$('#p1').value.trim(),n2=$('#p2').value.trim();if(n1.length<4)return toast('新密碼至少要 4 個字');if(n1.toUpperCase()!==n2.toUpperCase())return toast('兩次輸入的新密碼不一樣');b.disabled=true;try{await api('changePassword',$('#p0').value,n1);$('#layer').innerHTML='';toast('密碼已更新，下次登入請用新密碼')}catch(err){toast(err.message);b.disabled=false}});
 }
 function loginDialog(acc){
-  const opts=[...S.st.guests].sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant')).map(g=>`<option value="${esc(g.code)}" ${acc===g.code?'selected':''}>${esc(g.name)}${g.en?'｜'+esc(g.en):''}（${esc(g.code)}）</option>`).join('');
   $('#layer').innerHTML=`<div class="ov" data-close="1" style="justify-content:center;align-items:center"><form class="panel" id="lf" style="width:min(440px,92vw)" role="dialog" aria-label="登入"><div class="latin small">THE GRAND LION</div><h2 style="margin:8px 0 4px">登入</h2><p class="muted small">帳號是名牌 QR 旁的代碼（例如 GL001），密碼請向工作人員索取。</p>
-   <label for="la">帳號（選你的名字，或輸入帳號）</label><select id="la"><option value="">請選擇</option>${opts}<option value="ADMIN" ${acc==='ADMIN'?'selected':''}>管理員</option></select>
+   <label for="la">帳號</label><input id="la" type="text" value="${esc(acc||'')}" placeholder="例如 GL001（大小寫皆可）" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" required>
    <label for="lp">密碼</label><input id="lp" type="password" autocomplete="current-password" required>
    <div class="row" style="margin-top:18px;justify-content:flex-end"><button type="button" class="btn ghost" data-close="1">取消</button><button class="btn solid">登入</button></div></form></div>`;
-  $('#lf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('.solid');b.disabled=true;try{const r=await api('login',$('#la').value,$('#lp').value);S.token=r.token;ls.set('gl_token',r.token);$('#layer').innerHTML='';if(r.code&&r.code!=='ADMIN')S.seatCode=r.code;toast('登入成功');await refresh(true);if(r.code!=='ADMIN'){if(location.hash==='#home'){render()}else{location.hash='#home'}window.scrollTo(0,0)}}catch(err){toast(err.message);b.disabled=false}});
+  $('#lf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('.solid');b.disabled=true;try{const r=await api('login',$('#la').value.trim(),$('#lp').value);S.token=r.token;ls.set('gl_token',r.token);$('#layer').innerHTML='';if(r.code&&r.code!=='ADMIN')S.seatCode=r.code;toast('登入成功');await refresh(true);if(r.code!=='ADMIN'){if(location.hash==='#home'){render()}else{location.hash='#home'}window.scrollTo(0,0)}}catch(err){toast(err.message);b.disabled=false}});
+  setTimeout(()=>{const f=acc?$('#lp'):$('#la');if(f)f.focus()},50);
 }
 function vMap(){
   const st=S.st,offers=st.guests.reduce((n,g)=>n+((g.p&&g.p.offers)||[]).length,0),needs=st.guests.reduce((n,g)=>n+((g.p&&g.p.needs)||[]).length,0);
