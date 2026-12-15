@@ -508,9 +508,9 @@ function vAgenda(){
   const st=S.st,ed=st.settings.eventDate,now=new Date(),today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`,hm=now.getHours()*60+now.getMinutes();
   const toM=s=>{const [a,b]=s.split(':').map(Number);return a*60+b};
   return `<section class="sec"><div class="latin small">THE GRAND LION</div><h2 style="margin-top:10px">議程</h2><p class="lead">主持人：Lion 老獅 × 白袍人生學院 張益豪${ed?`　｜　${esc(ed)}`:''}</p>
-  <div class="row" style="margin:14px 0;flex-wrap:wrap"><button class="btn" data-act="timer" data-min="60">分組討論 60 分鐘計時</button><button class="btn" data-act="timer" data-min="5">Demo 5 分鐘計時</button><button class="btn ghost" data-act="timer" data-min="10">休息 10 分鐘</button></div>
+  <div class="row" style="margin:14px 0;flex-wrap:wrap"><button class="btn" data-act="timer" data-min="60">分組討論 60 分鐘計時（含音樂）</button><button class="btn" data-act="timer" data-min="5">Demo 5 分鐘計時</button><button class="btn ghost" data-act="timer" data-min="10">休息 10 分鐘（含音樂）</button></div>
   <div class="panel" style="margin:6px 0 18px"><h3>Demo 現場：簡報投放模式</h3><p class="muted small">投影幕左邊放各組上傳的簡報，右邊是不擋畫面的倒數側欄（也可切成可拖曳的浮動小計時）。講者另外用手機或平板打開「講者計時畫面」，就能邊講邊看時間。</p><div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn solid" data-act="stage">開啟簡報投放模式</button><button class="btn" data-act="clockinfo">講者計時畫面怎麼開</button></div></div>
-  <div class="ag panel">${AGENDA.map(a=>{const on=ed===today&&hm>=toM(a[0])&&hm<toM(a[1]);return `<div class="it ${on?'now':''}"><div class="tm">${a[0]}<span class="muted" style="font-size:18px"> – ${a[1]}</span></div><div><h3>${esc(a[2])}</h3>${a[3]?`<p class="muted">${esc(a[3])}</p>`:''}${a[4]?`<a class="small" href="#${a[4]}">前往相關頁面 →</a>`:''}</div></div>`}).join('')}</div></section>`;
+  <div class="ag panel">${AGENDA.map(a=>{const on=ed===today&&hm>=toM(a[0])&&hm<toM(a[1]);return `<div class="it ${on?'now':''}"><div class="tm">${a[0]}<span class="muted" style="font-size:18px"> – ${a[1]}</span></div><div><h3>${esc(a[2])}</h3>${a[3]?`<p class="muted">${esc(a[3])}</p>`:''}${a[4]?`<a class="small" href="#${a[4]}">前往相關頁面 →</a>`:''}${a[2]==='中場休息'?'<button class="btn sm" data-act="timer" data-min="10" style="margin-top:6px">開始休息 10 分鐘（含音樂）</button>':''}</div></div>`}).join('')}</div></section>`;
 }
 /* 主講內容導讀（後台沒填「闊界主題講堂內容」時顯示） */
 const SUNNY_TALK=`<p class="gold small" style="letter-spacing:.15em">主題</p><p style="font-family:'Noto Serif TC',serif;font-size:22px;margin-top:6px">AI 越快，你要更慢！</p>
@@ -804,10 +804,17 @@ function render(){
 function showSeat(code){S.seatCode=code;const o=$('#seatOut');if(o){o.innerHTML=seatCard(code);o.scrollIntoView({behavior:'smooth',block:'start'})}}
 function openTimer(min){
   let end=Date.now()+min*60000;clearInterval(S.timer);
-  $('#layer').innerHTML=`<div class="timer"><div><div class="latin">THE GRAND LION</div><div class="big gold" id="tt">${min}:00</div><div class="row" style="justify-content:center;flex-wrap:wrap;margin-top:20px"><button class="btn" data-act="tadd">＋1 分鐘</button><button class="btn ghost" data-close="1">關閉</button></div></div></div>`;
+  $('#layer').innerHTML=`<div class="timer"><div><div class="latin">THE GRAND LION</div><div class="big gold" id="tt">${min}:00</div><div class="row" style="justify-content:center;flex-wrap:wrap;margin-top:20px"><button class="btn" data-act="tadd">＋1 分鐘</button>${TMUSIC[min]?'<button class="btn" data-act="bgm" id="bgmBtn">音樂：播放中</button>':''}<button class="btn ghost" data-close="1">關閉</button></div></div></div>`;
   const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));const el=$('#tt');if(!el){clearInterval(S.timer);return}el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;el.style.opacity=s===0?(Date.now()%1000<500?1:.3):1};
   S.addMin=()=>{end+=60000;tick()};tick();S.timer=setInterval(tick,250);
+  if(TMUSIC[min])bgmPlay(TMUSIC[min]);
 }
+/* 休息 10 分鐘、分組討論 60 分鐘：循環播放音樂；計時畫面關掉就停 */
+const TMUSIC={10:'break.mp3?v=1',60:'discuss.mp3?v=1'};
+function bgm(){if(!S.bgm){S.bgm=new Audio();S.bgm.loop=true;S.bgm.preload='auto';new MutationObserver(()=>{if(!$('#bgmBtn')&&S.bgm&&!S.bgm.paused)S.bgm.pause()}).observe($('#layer'),{childList:true,subtree:true})}return S.bgm}
+function bgmLabel(){const b=$('#bgmBtn');if(b)b.textContent=S.bgm&&!S.bgm.paused?'音樂：播放中（點一下暫停）':'音樂：已暫停（點一下播放）'}
+function bgmPlay(src){const a=bgm();if(a.getAttribute('src')!==src)a.src=src;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{}).then(bgmLabel);a.onplay=a.onpause=bgmLabel;bgmLabel()}
+
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
@@ -829,6 +836,7 @@ document.addEventListener('click',async e=>{
   if(a==='pwdlg')return pwDialog();
   if(a==='logout'){S.token=null;S.me=null;ls.set('gl_token',null);await refresh(true);return}
   if(a==='timer')return openTimer(Number(t.dataset.min));
+  if(a==='bgm'){const m=bgm();if(m.paused){const p=m.play();if(p&&p.catch)p.catch(()=>toast('瀏覽器擋住了音樂，請再點一次'))}else m.pause();return}
   if(a==='stage')return openStage(Number(t.dataset.t)||groups()[0]);
   if(/^st(go|reset|add|next|prev|layout)$/.test(a))return stAct(a);
   if(a==='sturl'){const v=$('#sturl').value.trim();if(!/^https:\/{2}/.test(v))return toast('請貼上 https 開頭的連結');ST.url[ST.t]=v.replace(/\/edit.*$/,'/preview');drawStage();return}
