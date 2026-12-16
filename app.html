@@ -161,6 +161,9 @@ pre.prompt{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(
 .banner{background:rgba(167,124,255,.12);border:1px solid rgba(167,124,255,.4);color:#e1d4ff;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:12px}
 .timer{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 40%,#13204f,#04060f);display:grid;place-items:center;text-align:center;padding:24px}
 .timer .big{font:600 clamp(90px,22vw,260px)/1 "Cormorant Garamond",serif}
+.md-pick{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.md-n{width:52px;height:52px;border-radius:50%;border:1px solid rgba(226,191,115,.6);background:rgba(226,191,115,.08);color:#f3dc9e;font:600 22px/1 'Cinzel',serif;cursor:pointer}.md-n:hover,.md-n.on{background:linear-gradient(135deg,#f6e2a8,#c9a55a);color:#0b0f2a}
+.media-ov{position:fixed;inset:0;z-index:96;background:#000}.media-ov .md-stage{position:absolute;inset:0;display:grid;place-items:center}.media-ov .md-stage img,.media-ov .md-stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.md-bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:999px;background:rgba(5,8,26,.78);border:1px solid rgba(226,191,115,.3);transition:opacity .4s;z-index:2}.md-bar .md-n{width:44px;height:44px;font-size:18px}.media-ov.idle .md-bar{opacity:0;pointer-events:none}.media-ov.idle{cursor:none}
 .stage-ov{position:fixed;inset:0;z-index:95;background:#000;display:grid;grid-template-columns:minmax(0,1fr) 250px}
 .stage-ov[data-layout=float]{grid-template-columns:minmax(0,1fr)}
 .stage-main{position:relative;background:#000}.stage-main iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -522,11 +525,32 @@ const SUNNY_TALK=`<p class="gold small" style="letter-spacing:.15em">主題</p><
 <li><b>從英雄式領導走向「共治」</b><br><span class="muted">Sunny 談自己這十年的轉變：領導的重心從效率與執行，轉向培育人才與組織文化，讓團隊不必只靠一個人撐。</span></li></ol>
 <div class="gold small" style="margin-top:16px;letter-spacing:.15em">延伸閱讀</div>
 <p style="margin-top:6px;line-height:1.8">《變動下的思考：AI 越快，你更要慢》（2026）、《讓別人贏：在人生多重角色中，55 個修煉與覺察的智慧》（商業周刊，2022）</p>`;
+/* 闊界主題講堂：按 1–4 全螢幕播放（1 圖片，2–4 影片；影片用 HLS 分段，GitHub 單檔上限 100MB） */
+const SMEDIA=[{img:'sunny/1.jpg?v=1'},{hls:'sunny/v1/index.m3u8'},{hls:'sunny/v2/index.m3u8'},{hls:'sunny/v3/index.m3u8'}];
+let hlsP=null;const loadHls=()=>hlsP||(hlsP=new Promise((ok,no)=>{if(window.Hls)return ok(window.Hls);const sc=document.createElement('script');sc.src='sunny/hls.min.js?v=1.7.5';sc.onload=()=>ok(window.Hls);sc.onerror=()=>{hlsP=null;no(new Error('播放器載入失敗，請檢查網路'))};document.head.appendChild(sc)}));
+function mdStop(){if(S.hls){try{S.hls.destroy()}catch(e){}S.hls=null}const v=$('#mdv');if(v){v.pause();v.removeAttribute('src');v.load()}clearTimeout(S.mdIdle)}
+function mdFs(){const o=$('#mediaov');if(!o)return;if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(o.requestFullscreen)o.requestFullscreen().catch(()=>{});else if(o.webkitRequestFullscreen)o.webkitRequestFullscreen()}
+function mdClose(){mdStop();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});$('#layer').innerHTML=''}
+async function openMedia(i){
+  const m=SMEDIA[i];if(!m)return;let o=$('#mediaov');
+  if(!o){$('#layer').innerHTML=`<div class="media-ov" id="mediaov" role="dialog" aria-label="講堂播放"><div class="md-stage" id="mdstage"></div><div class="md-bar">${SMEDIA.map((x,k)=>`<button class="md-n" data-act="md" data-i="${k}">${k+1}</button>`).join('')}<button class="btn sm ghost" data-act="mdfs">全螢幕</button><button class="btn sm ghost" data-act="mdclose">關閉</button></div></div>`;o=$('#mediaov');
+    const wake=()=>{o.classList.remove('idle');clearTimeout(S.mdIdle);S.mdIdle=setTimeout(()=>{if($('#mediaov'))o.classList.add('idle')},2500)};o.addEventListener('mousemove',wake);o.addEventListener('touchstart',wake,{passive:true});wake();mdFs()}
+  mdStop();S.mdCur=i;o.querySelectorAll('.md-bar .md-n').forEach((b,k)=>b.classList.toggle('on',k===i));
+  const st=$('#mdstage');
+  if(m.img){st.innerHTML=`<img src="${m.img}" alt="">`;return}
+  st.innerHTML='<video id="mdv" controls playsinline preload="auto"></video>';const v=$('#mdv');
+  try{const H=await loadHls();if(S.mdCur!==i||!$('#mdv'))return;
+    if(H&&H.isSupported()){const h=new H({maxBufferLength:60,startLevel:-1});S.hls=h;h.loadSource(m.hls);h.attachMedia(v);h.on(H.Events.ERROR,(ev,d)=>{if(!d.fatal)return;if(d.type===H.ErrorTypes.NETWORK_ERROR)h.startLoad();else if(d.type===H.ErrorTypes.MEDIA_ERROR)h.recoverMediaError();else toast('影片播放失敗，請重新點一次')})}
+    else v.src=m.hls;
+  }catch(err){if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=m.hls;else{toast(err.message);return}}
+  const p=v.play();if(p&&p.catch)p.catch(()=>{});
+}
 function vSunny(){
   const st=S.st,c=st.settings.sunny||'',qs=[...st.qs].sort((a,b)=>b.likes-a.likes);
   return `<section class="sec"><div class="grid g2" style="align-items:start">
   <div><div class="latin small">KEYNOTE・14:00</div><div class="gold" style="font-family:'Noto Serif TC',serif;font-size:20px;margin-top:6px;letter-spacing:.12em">闊界主題講堂</div><h2 style="margin-top:10px">AI 越快，<br>你要更慢！</h2>
    <button class="row walkon" data-act="walkon" style="margin-top:20px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit" aria-label="播放黃冠華 Sunny 上台音樂"><div class="av" style="width:64px;height:64px;font-size:26px">黃</div><div><h3>黃冠華 Sunny</h3><div class="muted">旭榮集團 執行董事</div></div></button>
+   <div class="md-pick" aria-label="現場播放">${SMEDIA.map((m,k)=>`<button class="md-n" data-act="md" data-i="${k}" aria-label="播放第 ${k+1} 項">${k+1}</button>`).join('')}</div>
    <div class="panel" style="margin-top:20px"><h3>關於 Sunny</h3><div class="gold small" style="margin-top:16px;letter-spacing:.15em">一、現職</div><ul class="list"><li>旭榮集團 執行董事</li><li>常州旭榮針織印染有限公司 董事長</li><li>識富天使會 聯合創始人</li><li>遠見雜誌專欄作家</li><li>作家</li></ul><div class="gold small" style="margin-top:16px;letter-spacing:.15em">二、經歷</div><ul class="list"><li>傑出大陸台商獎 接班傳承獎</li><li>亞洲未來領袖獎－負責任企業非凡領袖獎，創新領袖獎</li><li>中國紡織十大傑出人物</li></ul><div class="gold small" style="margin-top:16px;letter-spacing:.15em">三、學歷</div><ul class="list"><li>臺灣大學、復旦大學雙 EMBA</li><li>英國愛丁堡大學訓練與發展管理碩士</li><li>臺灣輔仁大學織品服裝學系</li></ul><div class="gold small" style="margin-top:16px;letter-spacing:.15em">四、專業領域</div><ul class="list"><li>供應鏈管理</li><li>跨國企業組織架構</li><li>天使投資（品牌、lifestyle、平台經濟）</li><li>企業教練</li><li>跨文化人力資源管理</li><li>創意思考及方法論</li></ul><div class="gold small" style="margin-top:16px;letter-spacing:.15em">五、簡述</div><p style="margin-top:10px;line-height:1.8">黃冠華（Sunny）於 2002 年加入家族企業【旭榮集團】，以「共治」理念推動企業傳承與組織轉型，透過國際化布局及集團營運體系建構，帶領企業版圖拓展至亞洲、美洲及非洲等，員工橫跨 14 個國籍與多元文化，成為台灣紡織成衣產業具代表性的國際化領導製造商。</p><p style="margin-top:10px;line-height:1.8">近年來，Sunny 積極引領集團推動數位轉型、人工智慧（AI）創新應用及永續發展，深化智慧製造與綠色智能供應鏈建構，帶領旭榮集團接連獲得多項國內重要獎項肯定，包括 2026 年《商業周刊》AI 創新百強銀質獎、《遠見》ESG 企業永續獎低碳營運楷模獎，及 2025 年的 IT Matters Awards 數位轉型獎及金恆獎金獎，展現其推動企業智慧化、數位創新與永續轉型的具體成果。</p><p style="margin-top:10px;line-height:1.8">在企業經營之外，Sunny 亦致力於深耕台灣新創生態圈，於 2017 年創辦【識富天使會】，打造全台具代表性的天使投資社群，串聯企業、投資人與新創團隊，促進跨領域資源整合與創新合作，為台灣新創產業發展注入更多動能。</p></div>
   </div>
   <div class="panel"><h3>主講內容</h3>${c?c.split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join(''):SUNNY_TALK}
@@ -844,6 +868,9 @@ document.addEventListener('click',async e=>{
   if(a==='pwdlg')return pwDialog();
   if(a==='logout'){S.token=null;S.me=null;ls.set('gl_token',null);await refresh(true);return}
   if(a==='timer')return openTimer(Number(t.dataset.min));
+  if(a==='md'){openMedia(Number(t.dataset.i));return}
+  if(a==='mdfs'){mdFs();return}
+  if(a==='mdclose'){mdClose();return}
   if(a==='walkon'){if(!S.walk){S.walk=new Audio('walkon.mp3?v=1');S.walk.loop=true;const l=()=>document.querySelectorAll('.walkLbl').forEach(x=>x.textContent=walkTxt());S.walk.onplay=S.walk.onpause=l}if(S.walk.paused){S.walk.currentTime=0;const p=S.walk.play();if(p&&p.catch)p.catch(()=>toast('瀏覽器擋住了音樂，請再點一次'))}else S.walk.pause();return}
   if(a==='bgm'){const m=bgm();if(m.paused){const p=m.play();if(p&&p.catch)p.catch(()=>toast('瀏覽器擋住了音樂，請再點一次'))}else m.pause();return}
   if(a==='stage')return openStage(Number(t.dataset.t)||groups()[0]);
@@ -885,6 +912,13 @@ document.addEventListener('input',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
+  if($('#mediaov')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){const n=SMEDIA.length,c=S.mdCur||0,v=$('#mdv');
+    if(/^[1-9]$/.test(e.key)&&Number(e.key)<=n){e.preventDefault();openMedia(Number(e.key)-1);return}
+    if(e.key==='ArrowRight'&&!v){e.preventDefault();openMedia((c+1)%n);return}if(e.key==='ArrowLeft'&&!v){e.preventDefault();openMedia((c+n-1)%n);return}
+    if(e.key==='PageDown'){e.preventDefault();openMedia((c+1)%n);return}if(e.key==='PageUp'){e.preventDefault();openMedia((c+n-1)%n);return}
+    if(e.key===' '&&v&&e.target!==v){e.preventDefault();v.paused?v.play():v.pause();return}
+    if(e.key==='f'||e.key==='F'){e.preventDefault();mdFs();return}
+    if(e.key==='Escape'){mdClose();return}}
   if($('#stageov')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){const k={' ':'stgo','ArrowRight':'stnext','ArrowLeft':'stprev','r':'streset','R':'streset','f':'stlayout','F':'stlayout'}[e.key];if(k){e.preventDefault();stAct(k);return}}
   if(e.key==='Escape'){if(document.body.classList.contains('clockmode'))return;$('#layer').innerHTML='';clearInterval(S.timer)}
   if(e.key==='Enter'&&e.target.id==='q'){const b=$('#sugg button');if(b)b.click()}
