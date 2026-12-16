@@ -159,7 +159,7 @@ pre.prompt{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(
 .kpi span{font-size:13px;color:var(--mute)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:#121b44;border:1px solid var(--line2);padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw}
 .banner{background:rgba(167,124,255,.12);border:1px solid rgba(167,124,255,.4);color:#e1d4ff;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:12px}
-.deck-ov{position:fixed;inset:0;z-index:95;background:#000}.deck-ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.deck-bar{position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:8px}.deck-bar .btn{background:rgba(4,6,15,.82);backdrop-filter:blur(6px)}
+.deck-ov{position:fixed;inset:0;z-index:95;background:#000}.dk-box{position:absolute;inset:0;display:grid;place-items:center;background:#000;overflow:hidden;user-select:none}.dk-box iframe.dk-fr{position:absolute;top:2.5%;left:2%;width:96%;height:95%;border:0;background:#000}.dk-img{max-width:96%;max-height:95%;object-fit:contain;display:block}.dk-cv{display:block}.dk-pg{position:absolute;right:16px;bottom:10px;font-size:13px;color:rgba(255,255,255,.4);letter-spacing:.08em}.dk-msg{color:rgba(255,255,255,.55)}.deck-bar{transition:opacity .4s}.deck-ov.idle .deck-bar{opacity:0}.deck-ov.idle{cursor:none}.deck-bar{position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:8px}.deck-bar .btn{background:rgba(4,6,15,.82);backdrop-filter:blur(6px)}
 .timer{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 40%,#13204f,#04060f);display:grid;place-items:center;text-align:center;padding:24px}
 .timer .big{font:600 clamp(90px,22vw,260px)/1 "Cormorant Garamond",serif}
 .sunny .sn-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding:clamp(24px,4vw,52px);background:radial-gradient(circle at 88% 15%,rgba(226,191,115,.18),transparent 50%),radial-gradient(circle at 10% 110%,rgba(120,90,255,.16),transparent 55%),linear-gradient(135deg,rgba(18,28,78,.8),rgba(6,10,32,.9));border-color:rgba(226,191,115,.3)}
@@ -664,9 +664,9 @@ function vBP(){
     <div class="hair"></div><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><h3>AI 提示詞：一鍵生成 Pitch Deck</h3><button class="btn solid" data-act="copyprompt" data-t="${k}">複製 AI 提示詞</button></div><pre class="prompt" id="pp">${esc(bpPrompt(k,d))}</pre>`}
   </div>
   <div class="grid g2" style="margin-top:16px">
-   <div class="panel"><h3>上傳 ${grp} 組簡報</h3><p class="small muted">PDF、PPTX、Keynote 都可以，上限約 25MB。檔案存在主辦方的 Google 雲端硬碟。</p>
+   <div class="panel"><h3>上傳 ${grp} 組簡報</h3><p class="small muted">建議上傳 <b>PDF</b>（每頁滿版最清楚），PPTX 也可以；Keynote 請先匯出 PDF。上限約 25MB。每組只保留最新一份，<b>重新上傳會直接覆蓋舊檔</b>。</p>
     ${(bp.files||[]).length?`<ul class="list">${bp.files.map(f=>`<li>${/^https:\/{2}/.test(f.url)?`<button class="btn sm" data-act="deck" data-u="${esc(f.url)}" data-n="${esc(f.name)}">▶ 全螢幕開啟</button> <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>`:esc(f.name)} <span class="small muted">${G(f.by)?esc(G(f.by).name):''}</span></li>`).join('')}</ul>`:'<div class="empty">尚未上傳</div>'}
-    ${can?`<div class="row" style="margin-top:12px;flex-wrap:wrap"><input type="file" id="bpf" accept=".pdf,.ppt,.pptx,.key,.png,.jpg,.jpeg"><button class="btn" data-act="upload" data-t="${k}">上傳</button></div>`:''}</div>
+    ${can?`<div class="row" style="margin-top:12px;flex-wrap:wrap"><input type="file" id="bpf" accept=".pdf,.ppt,.pptx,.png,.jpg,.jpeg"><button class="btn" data-act="upload" data-t="${k}">${(bp.files||[]).length?'重新上傳（覆蓋）':'上傳'}</button></div>`:''}</div>
    <div class="panel"><h3>BP 講評環節</h3><p class="small muted">各組上台 Demo 後，由兩位講評者給予回饋。</p><div class="row" style="align-items:flex-start;gap:14px;margin-top:16px"><div class="av" style="width:52px;height:52px;font-size:21px">黃</div><div style="flex:1;min-width:0"><div><b style="font-size:17px">黃冠華</b> <span class="muted small">Sunny</span></div><div class="gold small" style="margin-top:2px">旭榮集團 執行董事</div><ul class="list" style="margin-top:6px"><li>2017 年創辦識富天使會，打造全台具代表性的天使投資社群</li><li>帶領旭榮集團推動 AI 與數位轉型，獲 2026 年《商業周刊》AI 創新百強銀質獎</li></ul></div></div><div class="hair"></div><div class="row" style="align-items:flex-start;gap:14px;margin-top:16px"><div class="av" style="width:52px;height:52px;font-size:21px">E</div><div style="flex:1;min-width:0"><div><b style="font-size:17px">邱彥錡</b> <span class="muted small">Edgar</span></div><div class="gold small" style="margin-top:2px">SparkLabs Taiwan 共同創辦人暨管理合夥人</div><ul class="list" style="margin-top:6px"><li>Whoscall 創始團隊成員，被 Naver 收購後成為 Naver 海外事業群最年輕的區域負責人</li><li>2018 年創立 SparkLabs Taiwan，已投資培育超過 80 家台灣新創走向國際</li></ul></div></div></div>
    <div class="panel votes"><h3>Demo 人氣投票</h3><p class="small muted">每人一票，可改投；不能投自己這桌。${S.st.myVote?`你目前投給第 ${S.st.myVote} 桌。`:''}</p>
     ${(()=>{const top=ts.filter(x=>(tv[x]||0)>0).sort((a,b)=>(tv[b]||0)-(tv[a]||0)||a-b).slice(0,2);const md=['🏆','🥈'],lb=['冠軍','亞軍'];return top.length?`<div class="grid" style="gap:10px;margin:14px 0 18px">${top.map((x,i)=>`<div class="row" style="gap:14px;padding:${i?'10px 14px':'14px 16px'};border-radius:16px;border:1px solid ${i?'var(--line)':'var(--line2)'};background:${i?'rgba(255,255,255,.03)':'rgba(226,191,115,.12)'}"><span style="font-size:${i?28:40}px;line-height:1">${md[i]}</span><div style="flex:1;min-width:0"><div class="small ${i?'muted':'gold'}" style="letter-spacing:.2em">${lb[i]}</div><b style="font-size:${i?16:20}px">第 ${x} 桌${teamName(x)?'・'+esc(teamName(x)):''}</b></div><span class="${i?'muted':'gold'}">${tv[x]} 票</span></div>`).join('')}</div>`:'<p class="muted" style="margin:14px 0 18px">還沒有人投票，快投下你的一票！</p>'})()}
@@ -725,9 +725,42 @@ function normDeck(v){v=String(v||'').trim();let m;
   return v;
 }
 /* 工作坊簡報：全螢幕開啟，Esc 或「關閉」一次就回來 */
-function openDeck(url,name){const u=normDeck(url);if(!/^https:\/{2}/.test(u))return;
-  $('#layer').innerHTML=`<div class="deck-ov" id="deckov" role="dialog" aria-label="${esc(name||'簡報')}"><iframe src="${esc(u)}" title="${esc(name||'簡報')}" allow="fullscreen" allowfullscreen></iframe><div class="deck-bar"><button class="btn sm" data-act="deckclose">✕ 關閉</button></div></div>`;
-  const o=$('#deckov');S.deckFs=false;const p=o.requestFullscreen?o.requestFullscreen():o.webkitRequestFullscreen?o.webkitRequestFullscreen():null;if(p&&p.then)p.then(()=>{S.deckFs=true}).catch(()=>{});else if(p===undefined&&o.webkitRequestFullscreen)S.deckFs=true}
+function openDeck(url,name){if(!/^https:\/{2}/.test(String(url||'')))return;
+  $('#layer').innerHTML=`<div class="deck-ov" id="deckov" role="dialog" aria-label="${esc(name||'簡報')}"><div class="dk-box" id="dkbox"></div><div class="deck-bar"><button class="btn sm" data-act="deckclose">✕ 關閉</button></div></div>`;
+  const o=$('#deckov');S.deckFs=false;const p=o.requestFullscreen?o.requestFullscreen():o.webkitRequestFullscreen?o.webkitRequestFullscreen():null;if(p&&p.then)p.then(()=>{S.deckFs=true}).catch(()=>{});else if(p===undefined&&o.webkitRequestFullscreen)S.deckFs=true;
+  const wake=()=>{o.classList.remove('idle');clearTimeout(S.dkIdle);S.dkIdle=setTimeout(()=>{if($('#deckov'))o.classList.add('idle')},2500)};o.addEventListener('mousemove',wake);o.addEventListener('touchstart',wake,{passive:true});wake();
+  deckMount($('#dkbox'),url)}
+/* 簡報滿版：PDF 用 pdf.js 逐頁畫滿（四邊留 2–2.5%），PPTX 由後台轉 Google 簡報用 embed 播放 */
+const DK={tok:0,cache:{}};
+const slidesEmbed=id=>`https:\/\/docs.google.com/presentation/d/${id}/embed?start=false&loop=false&delayms=60000&rm=minimal`;
+let pdfP=null;const pdfLib=()=>pdfP||(pdfP=import(new URL('pdfjs/pdf.min.mjs?v=4.10.38',location.href).href).then(L=>{L.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.mjs?v=4.10.38',location.href).href;return L}).catch(e=>{pdfP=null;throw e}));
+async function deckMount(el,url){if(!el)return;const tok=++DK.tok;DK.el=el;DK.doc=null;DK.p=1;el.dataset.u=url;
+  el.innerHTML='<div class="dk-msg">簡報載入中…</div>';
+  const u=String(url||''),fr=src=>{if(DK.tok===tok)el.innerHTML=`<iframe class="dk-fr" src="${esc(src)}" allow="fullscreen" allowfullscreen></iframe>`};let m;
+  if(!/\/d\/e\//.test(u)&&(m=u.match(/^https:\/{2}docs\.google\.com\/presentation\/(?:u\/\d+\/)?d\/([\w-]{10,})/)))return fr(slidesEmbed(m[1]));
+  if((m=u.match(/^https:\/{2}drive\.google\.com\/(?:u\/\d+\/)?file\/(?:u\/\d+\/)?d\/([\w-]{10,})/))||(m=u.match(/^https:\/{2}drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]{10,})/))){const id=m[1];
+    try{const r=DK.cache[id]||(DK.cache[id]=await api('deckView',id));if(DK.tok!==tok)return;
+      if(r.kind==='slides')return fr(slidesEmbed(r.id));
+      if(r.kind==='img'&&/^[\w-]{10,}$/.test(r.id)){el.innerHTML=`<img class="dk-img" src="https:\/\/drive.google.com/thumbnail?id=${r.id}&sz=w2400" alt="">`;return}
+      if(r.kind==='pdf'){if(!r.doc){const L=await pdfLib(),bin=atob(r.b64),a=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=bin.charCodeAt(k);
+          r.doc=await L.getDocument({data:a,cMapUrl:new URL('pdfjs/cmaps/',location.href).href,cMapPacked:true,standardFontDataUrl:new URL('pdfjs/standard_fonts/',location.href).href}).promise;delete r.b64}
+        if(DK.tok!==tok)return;DK.doc=r.doc;DK.p=1;el.innerHTML='<canvas class="dk-cv"></canvas><div class="dk-pg"></div>';
+        if(!el._ro&&window.ResizeObserver){el._ro=new ResizeObserver(()=>{clearTimeout(DK.rz);DK.rz=setTimeout(dkDraw,120)});el._ro.observe(el)}
+        return dkDraw()}
+    }catch(e){delete DK.cache[id];console.warn('deckView',e)}
+    return fr(`https:\/\/drive.google.com/file/d/${id}/preview`)}
+  fr(normDeck(u))}
+async function dkDraw(){const el=DK.el,doc=DK.doc;if(!doc||!el||!el.isConnected)return;const cv=el.querySelector('.dk-cv');if(!cv)return;const no=DK.p;
+  const pg=await doc.getPage(no),v1=pg.getViewport({scale:1}),W=el.clientWidth*.96,H=el.clientHeight*.95;if(W<10||H<10)return;
+  const sc=Math.min(W/v1.width,H/v1.height),dpr=Math.min(window.devicePixelRatio||1,2),vp=pg.getViewport({scale:sc*dpr});
+  if(DK.task)try{DK.task.cancel()}catch(e){}
+  const off=document.createElement('canvas');off.width=Math.round(vp.width);off.height=Math.round(vp.height);
+  const task=DK.task=pg.render({canvasContext:off.getContext('2d'),viewport:vp});try{await task.promise}catch(e){return}
+  if(DK.doc!==doc||DK.p!==no||!cv.isConnected)return;
+  cv.width=off.width;cv.height=off.height;cv.getContext('2d').drawImage(off,0,0);cv.style.width=Math.round(v1.width*sc)+'px';cv.style.height=Math.round(v1.height*sc)+'px';
+  const p=el.querySelector('.dk-pg');if(p)p.textContent=`${no} / ${doc.numPages}`}
+function dkGo(d){if(!DK.doc||!DK.el||!DK.el.isConnected)return false;const n=Math.max(1,Math.min(DK.doc.numPages,d===Infinity?DK.doc.numPages:d===-Infinity?1:DK.p+d));if(n!==DK.p){DK.p=n;dkDraw()}return true}
+document.addEventListener('click',e=>{const b=e.target.closest('.dk-box');if(!b||b!==DK.el||!DK.doc||e.target.closest('button,a,input'))return;const r=b.getBoundingClientRect();dkGo(e.clientX-r.left<r.width/3?-1:1)});
 function deckClose(){const fs=document.fullscreenElement||document.webkitFullscreenElement;S.deckFs=false;if(fs)(document.exitFullscreen||document.webkitExitFullscreen).call(document);if($('#deckov'))$('#layer').innerHTML=''}
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&S.deckFs&&$('#deckov')){S.deckFs=false;$('#layer').innerHTML=''}}));
 /* 提問牆送出紀錄：只有管理員看得到（含已刪除） */
@@ -759,7 +792,7 @@ function openStage(t){
 function drawStage(){
   const ov=$('#stageov');if(!ov)return;ov.dataset.layout=ST.layout;
   const t=ST.t,u=deckUrl(t),name=teamName(t)||themeOf(t).theme,lbl=gL(t);
-  $('#stmain').innerHTML=u?`<iframe src="${esc(u)}" title="${lbl}簡報" allow="fullscreen" allowfullscreen></iframe>`:
+  const sb=$('#stbox');if(u&&sb&&sb.dataset.u===u){}else if(u){$('#stmain').innerHTML='<div class="dk-box" id="stbox"></div>';deckMount($('#stbox'),u)}else $('#stmain').innerHTML=
    `<div class="stage-empty"><div class="latin">THE GRAND LION</div><h2 class="gold" style="margin:14px 0">${lbl}・${esc(name)}</h2><p class="muted">這組還沒上傳簡報。可以貼上 Google 簡報／雲端連結投放，或改用電腦的簡報軟體播放，在講者手機打開「講者計時畫面」看時間。</p><div class="row" style="max-width:560px;margin:16px auto 0"><input id="sturl" placeholder="貼上簡報連結（https:\/\/…）"><button class="btn" data-act="sturl">投放</button></div><p class="small muted" style="max-width:600px;margin:14px auto 0;line-height:1.7">貼連結前，請簡報擁有者在 Google 簡報或雲端硬碟按「共用」，把「一般存取權」改成<b class="gold">「知道連結的任何人」・檢視者</b>。如果只開給特定人，或只開給公司／學校機構內的人，投影畫面會出現「要求存取權」。最省事的做法：在 BP 工作坊頁按「上傳簡報」，系統會自動開好權限。</p></div>`;
   const ts=groups();
   $('#stside').innerHTML=`<div class="latin small" style="letter-spacing:.3em">THE GRAND LION</div>
@@ -925,7 +958,7 @@ document.addEventListener('click',async e=>{
   if(a==='copyprompt'){const tb=Number(t.dataset.t);copyText(bpPrompt(tb,(S.st.bps[tb]||{data:{}}).data||{}));return}
   if(a==='ldfs'){const w=$('#ldwrap');if(w&&w.requestFullscreen)w.requestFullscreen().catch(()=>{});else if(w&&w.webkitRequestFullscreen)w.webkitRequestFullscreen();return}
   if(a==='ldup')return busy(async()=>{const f=$('#ldf').files[0];if(!f)throw new Error('請先選擇檔案');if(f.size>30*1024*1024)throw new Error('檔案超過 30MB，請先存成 PDF 或壓縮圖片');toast('上傳中，檔案大的話要等一下…');const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});await api('adminUploadDeck',f.name,f.type,b64);toast('簡報已上傳');await refresh(true)});
-  if(a==='upload')return busy(async()=>{const f=$('#bpf').files[0];if(!f)throw new Error('請先選擇檔案');if(f.size>25*1024*1024)throw new Error('檔案超過 25MB');toast('上傳中…');const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});await api('uploadBP',Number(t.dataset.t),f.name,f.type,b64);toast('上傳完成');await refresh(true)});
+  if(a==='upload')return busy(async()=>{const f=$('#bpf').files[0];if(!f)throw new Error('請先選擇檔案');if(f.size>25*1024*1024)throw new Error('檔案超過 25MB');toast(/\.pptx?$/i.test(f.name)?'上傳中…PPTX 會順便轉成播放格式，約需 10–30 秒':'上傳中…');const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});await api('uploadBP',Number(t.dataset.t),f.name,f.type,b64);toast('上傳完成');await refresh(true)});
   if(a==='phup')return phUpload(t);
   if(a==='phview')return phView(t.dataset.id);
   if(a==='phshare')return phShare(t.dataset.id);
@@ -950,6 +983,7 @@ document.addEventListener('input',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
+  if(DK.doc&&DK.el&&DK.el.isConnected&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){const full=!!$('#deckov'),d={PageDown:1,PageUp:-1}[e.key]||(full?{ArrowRight:1,ArrowDown:1,' ':1,Enter:1,ArrowLeft:-1,ArrowUp:-1,Home:-Infinity,End:Infinity}[e.key]:0);if(d){e.preventDefault();dkGo(d);return}}
   if($('#mediaov')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){const n=SMEDIA.length,c=S.mdCur||0,v=$('#mdv');
     if(/^[1-9]$/.test(e.key)&&Number(e.key)<=n){e.preventDefault();openMedia(Number(e.key)-1);return}
     if(e.key==='ArrowRight'&&!v){e.preventDefault();openMedia((c+1)%n);return}if(e.key==='ArrowLeft'&&!v){e.preventDefault();openMedia((c+n-1)%n);return}
