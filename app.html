@@ -737,8 +737,8 @@ let pdfP=null;const pdfLib=()=>pdfP||(pdfP=import(new URL('pdfjs/pdf.min.mjs?v=4
 async function deckMount(el,url){if(!el)return;const tok=++DK.tok;DK.el=el;DK.doc=null;DK.p=1;el.dataset.u=url;
   el.innerHTML='<div class="dk-msg">簡報載入中…</div>';
   const u=String(url||''),fr=src=>{if(DK.tok===tok)el.innerHTML=`<iframe class="dk-fr" src="${esc(src)}" allow="fullscreen" allowfullscreen></iframe>`};let m;
-  if(!/\/d\/e\//.test(u)&&(m=u.match(/^https:\/{2}docs\.google\.com\/presentation\/(?:u\/\d+\/)?d\/([\w-]{10,})/)))return fr(slidesEmbed(m[1]));
-  if((m=u.match(/^https:\/{2}drive\.google\.com\/(?:u\/\d+\/)?file\/(?:u\/\d+\/)?d\/([\w-]{10,})/))||(m=u.match(/^https:\/{2}drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]{10,})/))){const id=m[1];
+  const gs=!/\/d\/e\//.test(u)&&u.match(/^https:\/{2}docs\.google\.com\/presentation\/(?:u\/\d+\/)?d\/([\w-]{10,})/);
+  if(gs||(m=u.match(/^https:\/{2}drive\.google\.com\/(?:u\/\d+\/)?file\/(?:u\/\d+\/)?d\/([\w-]{10,})/))||(m=u.match(/^https:\/{2}drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]{10,})/))){const id=(gs||m)[1];
     try{const r=DK.cache[id]||(DK.cache[id]=await api('deckView',id));if(DK.tok!==tok)return;
       if(r.kind==='slides')return fr(slidesEmbed(r.id));
       if(r.kind==='img'&&/^[\w-]{10,}$/.test(r.id)){el.innerHTML=`<img class="dk-img" src="https:\/\/drive.google.com/thumbnail?id=${r.id}&sz=w2400" alt="">`;return}
@@ -748,7 +748,7 @@ async function deckMount(el,url){if(!el)return;const tok=++DK.tok;DK.el=el;DK.do
         if(!el._ro&&window.ResizeObserver){el._ro=new ResizeObserver(()=>{clearTimeout(DK.rz);DK.rz=setTimeout(dkDraw,120)});el._ro.observe(el)}
         return dkDraw()}
     }catch(e){delete DK.cache[id];console.warn('deckView',e)}
-    return fr(`https:\/\/drive.google.com/file/d/${id}/preview`)}
+    return fr(gs&&!/rtpof=true/.test(u)?slidesEmbed(id):`https:\/\/drive.google.com/file/d/${id}/preview`)}
   fr(normDeck(u))}
 async function dkDraw(){const el=DK.el,doc=DK.doc;if(!doc||!el||!el.isConnected)return;const cv=el.querySelector('.dk-cv');if(!cv)return;const no=DK.p;
   const pg=await doc.getPage(no),v1=pg.getViewport({scale:1}),W=el.clientWidth*.96,H=el.clientHeight*.95;if(W<10||H<10)return;
