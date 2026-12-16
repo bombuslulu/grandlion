@@ -290,6 +290,7 @@ function demoCall(fn,a){
     case 'adminSetTable':d.tables[a[0]]=Number(a[1]);break;
     case 'adminSaveSettings':Object.assign(d.settings,a[0]);break;
     case 'adminDeleteQ':d.qs=d.qs.filter(q=>q.id!==a[0]);break;
+    case 'deleteQ':need();d.qs=d.qs.filter(q=>!(q.id===a[0]&&(q.by===me||me==='ADMIN')));break;
   }
   ls.set(DEMO_KEY,d);return true;
 }
@@ -580,7 +581,7 @@ function vSunny(){
    <div class="hair"></div><h3>聽講時帶著這三個問題，分組時直接放進 BP</h3><ol class="list"><li>你們代表產業裡，哪一個流程最該交給 AI 加速？哪一個判斷一定要留給人慢慢想？</li><li>導入 AI 之前，團隊要先建立什麼共識？老闆要親自拍板的是哪一件事？</li><li>導入後 90 天內，第一個可以量化的成果是什麼？</li></ol></div>
   <div class="panel sn-qa"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h3>提問牆</h3><span class="small muted">按讚多的問題優先回答</span></div>
    <div class="row" style="margin-top:12px"><input id="qa" maxlength="300" placeholder="${S.me?'寫下你想問 Sunny 的問題':'登入後即可提問'}" ${S.me?'':'disabled'}><button class="btn solid" data-act="ask" ${S.me?'':'disabled'}>送出</button></div>
-   <div style="margin-top:12px">${qs.map(q=>{const g=G(q.by);return `<div class="row" style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div style="flex:1">${esc(q.text)}<div class="small muted">${g?esc(g.name):''}</div></div><button class="btn sm" data-act="like" data-id="${esc(q.id)}">♥ ${q.likes}</button>${S.me==='ADMIN'?`<button class="btn sm ghost" data-act="delq" data-id="${esc(q.id)}">刪除</button>`:''}</div>`}).join('')||'<div class="empty">還沒有問題，來當第一位。</div>'}</div></div>
+   <div style="margin-top:12px">${qs.map(q=>{const g=G(q.by);return `<div class="row" style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div style="flex:1">${esc(q.text)}<div class="small muted">${g?esc(g.name):''}</div></div><button class="btn sm" data-act="like" data-id="${esc(q.id)}">♥ ${q.likes}</button>${S.me&&(S.me==='ADMIN'||q.by===S.me)?`<button class="btn sm ghost" data-act="delq" data-id="${esc(q.id)}">刪除</button>`:''}</div>`}).join('')||'<div class="empty">還沒有問題，來當第一位。</div>'}</div>${qLog()}</div>
   </div>
   <div class="panel sn-about"><div class="sn-about-h"><div class="av" style="width:56px;height:56px;font-size:24px">黃</div><div><h3>關於 Sunny</h3><div class="muted small">黃冠華・旭榮集團 執行董事</div></div></div><div class="sn-facts"><div class="sn-fact"><div class="sn-lab">現職</div><ul class="list"><li>旭榮集團 執行董事</li><li>常州旭榮針織印染有限公司 董事長</li><li>識富天使會 聯合創始人</li><li>遠見雜誌專欄作家</li><li>作家</li></ul></div><div class="sn-fact"><div class="sn-lab">經歷</div><ul class="list"><li>傑出大陸台商獎 接班傳承獎</li><li>亞洲未來領袖獎－負責任企業非凡領袖獎，創新領袖獎</li><li>中國紡織十大傑出人物</li></ul></div><div class="sn-fact"><div class="sn-lab">學歷</div><ul class="list"><li>臺灣大學、復旦大學雙 EMBA</li><li>英國愛丁堡大學訓練與發展管理碩士</li><li>臺灣輔仁大學織品服裝學系</li></ul></div><div class="sn-fact"><div class="sn-lab">專業領域</div><div class="sn-tags"><span>供應鏈管理</span><span>跨國企業組織架構</span><span>天使投資（品牌、lifestyle、平台經濟）</span><span>企業教練</span><span>跨文化人力資源管理</span><span>創意思考及方法論</span></div></div></div><div class="sn-bio"><p>黃冠華（Sunny）於 2002 年加入家族企業【旭榮集團】，以「共治」理念推動企業傳承與組織轉型，透過國際化布局及集團營運體系建構，帶領企業版圖拓展至亞洲、美洲及非洲等，員工橫跨 14 個國籍與多元文化，成為台灣紡織成衣產業具代表性的國際化領導製造商。</p><p>近年來，Sunny 積極引領集團推動數位轉型、人工智慧（AI）創新應用及永續發展，深化智慧製造與綠色智能供應鏈建構，帶領旭榮集團接連獲得多項國內重要獎項肯定，包括 2026 年《商業周刊》AI 創新百強銀質獎、《遠見》ESG 企業永續獎低碳營運楷模獎，及 2025 年的 IT Matters Awards 數位轉型獎及金恆獎金獎，展現其推動企業智慧化、數位創新與永續轉型的具體成果。</p><p>在企業經營之外，Sunny 亦致力於深耕台灣新創生態圈，於 2017 年創辦【識富天使會】，打造全台具代表性的天使投資社群，串聯企業、投資人與新創團隊，促進跨領域資源整合與創新合作，為台灣新創產業發展注入更多動能。</p></div></div></section>`;
 }
@@ -729,6 +730,11 @@ function openDeck(url,name){const u=normDeck(url);if(!/^https:\/{2}/.test(u))ret
   const o=$('#deckov');S.deckFs=false;const p=o.requestFullscreen?o.requestFullscreen():o.webkitRequestFullscreen?o.webkitRequestFullscreen():null;if(p&&p.then)p.then(()=>{S.deckFs=true}).catch(()=>{});else if(p===undefined&&o.webkitRequestFullscreen)S.deckFs=true}
 function deckClose(){const fs=document.fullscreenElement||document.webkitFullscreenElement;S.deckFs=false;if(fs)(document.exitFullscreen||document.webkitExitFullscreen).call(document);if($('#deckov'))$('#layer').innerHTML=''}
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&S.deckFs&&$('#deckov')){S.deckFs=false;$('#layer').innerHTML=''}}));
+/* 提問牆送出紀錄：只有管理員看得到（含已刪除） */
+function qLog(){const L=S.me==='ADMIN'&&Array.isArray(S.st.qsLog)?S.st.qsLog:null;if(!L)return '';
+  const tm=x=>{const d=new Date(x);return isNaN(d)?esc(String(x||'')):`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+  const nm=c=>c==='ADMIN'?'管理員':G(c)?esc(G(c).name):esc(c||'');
+  return `<details style="margin-top:18px"><summary class="small" style="cursor:pointer">送出紀錄（管理員限定，含已刪除）共 ${L.length} 筆</summary><div style="overflow:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:14px">${[...L].reverse().map(q=>`<tr style="border-bottom:1px solid rgba(255,255,255,.06);${q.del?'opacity:.6':''}"><td style="padding:8px 10px 8px 0;white-space:nowrap" class="muted">${tm(q.ts)}</td><td style="padding:8px 10px 8px 0;white-space:nowrap">${nm(q.by)}</td><td style="padding:8px 10px 8px 0">${esc(q.text)}</td><td style="padding:8px 10px 8px 0;white-space:nowrap">♥ ${Number(q.likes)||0}</td><td style="padding:8px 0;white-space:nowrap" class="small">${q.del?`已刪除・${nm(q.delBy)}・${tm(q.delTs)}`:'顯示中'}</td></tr>`).join('')||'<tr><td class="muted">還沒有紀錄</td></tr>'}</table></div></details>`}
 function deckUrl(t){
   if(ST.url[t])return ST.url[t];
   const f=((S.st.bps[t]||{}).files||[]).slice(-1)[0];if(!f||!/^https:\/{2}/.test(f.url))return '';
@@ -927,7 +933,7 @@ document.addEventListener('click',async e=>{
   if(a==='vote')return busy(async()=>{await api('vote',Number(t.dataset.t));toast('已投票');await refresh(true)});
   if(a==='ask')return busy(async()=>{const v=$('#qa').value.trim();if(!v)return;await api('ask',v);toast('已送出問題');await refresh(true)});
   if(a==='like')return busy(async()=>{await api('likeQ',t.dataset.id);await refresh(true)});
-  if(a==='delq')return busy(async()=>{await api('adminDeleteQ',t.dataset.id);await refresh(true)});
+  if(a==='delq'){if(t.dataset.ok!=='1'){t.dataset.ok='1';const o=t.textContent;t.textContent='確定刪除？';setTimeout(()=>{if(t.isConnected){t.dataset.ok='';t.textContent=o}},3000);return}return busy(async()=>{await api('deleteQ',t.dataset.id);toast('已刪除');await refresh(true)})}
   if(a==='saveme')return busy(async()=>{const L=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);await api('saveProfile',{intro:$('#m_intro').value.trim(),strengths:L('#m_str'),edge:$('#m_edge').value.trim(),offers:L('#m_off'),needs:L('#m_need'),contact:$('#m_ct').value.trim()});S.dirty=false;toast('已儲存');await refresh(true)});
   if(a==='savesettings')return busy(async()=>{await api('adminSaveSettings',{eventDate:$('#a_date').value,notice:$('#a_notice').value,sunny:$('#a_sunny').value,lulDeck:$('#a_deck').value.trim()});S.dirty=false;toast('設定已儲存');await refresh(true)});
 });
