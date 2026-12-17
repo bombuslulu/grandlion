@@ -551,7 +551,7 @@ const SUNNY_TALK=`<p class="gold small" style="letter-spacing:.15em">主題</p><
 <div class="gold small" style="margin-top:16px;letter-spacing:.15em">延伸閱讀</div>
 <p style="margin-top:6px;line-height:1.8">《變動下的思考：AI 越快，你更要慢》（2026）、《讓別人贏：在人生多重角色中，55 個修煉與覺察的智慧》（商業周刊，2022）</p>`;
 /* 闊界主題講堂：按 1–4 全螢幕播放（1 圖片，2–4 影片；影片用 HLS 分段，GitHub 單檔上限 100MB） */
-const SMEDIA=[{img:'sunny/1.jpg?v=1'},{hls:'sunny/v1/index.m3u8'},{hls:'sunny/v2/index.m3u8'},{hls:'sunny/v3/index.m3u8'}];
+const SMEDIA=[{img:'sunny/1.jpg?v=1'},{hls:'sunny/v4/index.m3u8'},{hls:'sunny/v2/index.m3u8'},{hls:'sunny/v3/index.m3u8'}];
 let hlsP=null;const loadHls=()=>hlsP||(hlsP=new Promise((ok,no)=>{if(window.Hls)return ok(window.Hls);const sc=document.createElement('script');sc.src='sunny/hls.min.js?v=1.7.5';sc.onload=()=>ok(window.Hls);sc.onerror=()=>{hlsP=null;no(new Error('播放器載入失敗，請檢查網路'))};document.head.appendChild(sc)}));
 function mdStop(){if(S.hls){try{S.hls.destroy()}catch(e){}S.hls=null}const v=$('#mdv');if(v){v.pause();v.removeAttribute('src');v.load()}clearTimeout(S.mdIdle)}
 function mdFs(){const o=$('#mediaov');if(!o)return;if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(o.requestFullscreen)o.requestFullscreen().catch(()=>{});else if(o.webkitRequestFullscreen)o.webkitRequestFullscreen()}
