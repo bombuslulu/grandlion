@@ -206,6 +206,19 @@ body.clockmode .top,body.clockmode .foot,body.clockmode #app{display:none}
 /* 電腦／投影：全部滿版，不留兩側大空白 */
 @media(min-width:821px){.wrap{max-width:none;padding:0 max(3vw,24px)}.lead{max-width:none}.hero>div:last-child{max-width:none}}
 @media(min-width:1600px){html{font-size:17px}}
+#net{position:fixed;left:12px;bottom:12px;z-index:60;background:rgba(10,14,40,.94);border:1px solid var(--line);color:#e9dcb8;border-radius:999px;padding:7px 14px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:flex;gap:6px;align-items:center;max-width:calc(100vw - 24px)}
+#net[hidden]{display:none}#net i{width:8px;height:8px;border-radius:50%;background:#ff8a3d;display:inline-block;flex:none}#net i.ok{background:#7bd88f}
+.cistat{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cipill{border-radius:999px;padding:4px 10px;font-size:13px;border:1px solid var(--line)}.cipill.on{color:#7bd88f}.cipill.off{color:#ff8a3d}.cipill.warn{color:#ffc94d}
+.cicam{position:relative;aspect-ratio:4/3;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.cicam video{width:100%;height:100%;object-fit:cover;display:block}
+.ciframe{position:absolute;inset:14% 22%;border:3px solid rgba(226,191,115,.9);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none;display:none}
+.cicam.on .ciframe{display:block}
+.cihint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 3px #000;padding:0 10px}
+.cires{margin-top:14px;border-radius:16px;padding:16px;text-align:center}.cires:empty{display:none}
+.cires.ok{background:rgba(60,180,100,.16);border:1px solid rgba(123,216,143,.6)}.cires.dup{background:rgba(255,190,60,.14);border:1px solid rgba(255,201,77,.6)}.cires.bad{background:rgba(255,77,94,.14);border:1px solid rgba(255,77,94,.6)}
+.cires .big{font-size:22px;font-weight:700}.cires .nm{font-size:30px;font-weight:700;margin-top:6px}.cires .tb{font-size:20px;margin:4px 0}.cires .tb b{font-size:36px;color:#f7e6b4}
+.cilist{max-height:70vh;overflow:auto}.cirow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}.cirow.done{opacity:.78}.warnt{color:#ffc94d}
 </style>
 </head>
 <body>
@@ -216,7 +229,7 @@ body.clockmode .top,body.clockmode .foot,body.clockmode #app{display:none}
   </nav>
 </div></header>
 <main class="wrap" id="app"><p class="muted" style="padding:40px 0">載入中…</p></main>
-<footer class="foot"><div class="wrap">大獅之夜 THE LION GALA・闊界年末聚｜跨界交流盛宴・連結精銳，共創無限可能　<a href="#admin" style="color:var(--mute)">管理</a></div></footer>
+<footer class="foot"><div class="wrap">大獅之夜 THE LION GALA・闊界年末聚｜跨界交流盛宴・連結精銳，共創無限可能　<a href="#admin" style="color:var(--mute)">管理</a>　<a href="#checkin" style="color:var(--mute)">報到核對</a></div></footer>
 <div id="layer"></div>
 <script>(function(){var q=new URLSearchParams(location.search);window.API_URL="https://script.google.com/macros/s/AKfycbxZSU4t6Xg4VK5KetfdSj17KHZmcJVmoFXRBUK3EDmh_kGOi7Jby7tYCsldlOaULWnUdw/exec";window.PRE=(q.get("u")||"").replace(/[^A-Za-z0-9]/g,"").slice(0,8);window.APPURL=location.origin+location.pathname;window.VIEW=q.get("view")==="clock"?"clock":"";})();</script>
 <script id="seed" type="application/json">{"guests": [{"code": "GL027", "name": "郭永裕", "en": "", "group": "商界", "company": "圖爾思生技／營運長", "table": 4, "p": {"intro": "圖爾思生技營運長，把微生物體與外泌體等研究技術變成可交付的檢測與產品。", "strengths": ["生技實驗室營運與交付流程", "學研合作（中興大學生醫育成體系）", "檢測服務的品質與法規管理"], "edge": "圖爾思生技（BIOTOOLS）以精準微生物體分析、外泌體（EV）製程與生技試劑服務聞名，長期與學研單位合作。", "offers": ["腸道微生物體／精準檢測合作", "外泌體與再生醫學產品化經驗", "學研與生技產業窗口"], "needs": ["願意做臨床驗證的醫師與診所", "檢測服務的通路與品牌行銷"], "contact": ""}}, {"code": "GL036", "name": "林瑞昌", "en": "Domingo", "group": "商界", "company": "吉光旅遊／總經理", "table": 5, "p": {"intro": "吉光旅遊（東煒旅行社）總經理 Domingo，專做中高端、冷門難到的主題旅遊。", "strengths": ["日本、歐洲與極地等主題行程設計（含南極、東北賞楓）", "講座行銷＋LINE 名單經營的獲客模式", "旅遊業 15 年以上，帶過 3 家旅行社、走過百國"], "edge": "吉光旅遊主攻中高端主題旅遊，有標準化服務問卷，林總也是大大學院、言果學習講師與廣播節目常客。", "offers": ["健康／醫療旅遊與企業獎勵旅遊設計", "高端旅客客群與講座行銷方法", "海外行程與地接資源"], "needs": ["醫師或健檢機構合作推出健康旅遊", "高端會員與企業客戶"], "contact": ""}}, {"code": "GL018", "name": "林語桐", "en": "", "group": "商界", "company": "安居興業股份有限公司／執行長", "table": 3, "p": {"intro": "安居興業執行長。", "strengths": ["不動產與空間相關事業", "企業經營", "跨界交流"], "edge": "安居興業股份有限公司。", "offers": ["（請本人登入後補充）"], "needs": ["（請本人登入後補充）"], "contact": ""}}, {"code": "GL060", "name": "謝易霖", "en": "", "group": "商界", "company": "英爵醫美／副院長", "table": 8, "p": {"intro": "英爵醫美副院長謝易霖 William，外科出身、注射與再生醫美講師。", "strengths": ["外科專科（馬偕外科住院醫師、主治醫師）", "愛力根（Allergan）注射講師", "再生醫美、電波音波、AMT 自體微移植育髮"], "edge": "英爵醫美在台北南京、大直、忠孝、信義及竹北共 5 館，療程線完整。", "offers": ["醫美注射與再生療程專業", "多館醫美經營經驗", "醫美教育訓練資源"], "needs": ["品牌內容與社群", "跨界聯名（保養、時尚、健康）"], "contact": ""}}, {"code": "GL004", "name": "張緣莘", "en": "", "group": "商界", "company": "欣莘時尚美學診所／執行長", "table": 8, "p": {"intro": "欣莘時尚美學診所執行長，帶領醫美 15 年、上萬台手術的團隊擴點。", "strengths": ["醫美診所營運與擴點（台北東區、板橋、新竹）", "價格透明化的服務設計", "體雕、抽脂補脂、抗老拉提的市場經驗"], "edge": "欣莘時尚美學診所（院長劉家驎）醫美 15 年以上、上萬台手術，另有高壓氧與公益（關愛之家）投入。", "offers": ["醫美診所經營與展店 know-how", "體雕與抗老專業合作", "高端女性客群"], "needs": ["AI 客服與預約自動化", "異業聯名與品牌曝光"], "contact": ""}}, {"code": "GL052", "name": "邱淑琴", "en": "Christy", "group": "商界", "company": "順挺泌尿科診所／執行長", "table": 7, "p": {"intro": "順挺泌尿科診所執行長 Christy，負責診所營運與團隊管理。", "strengths": ["泌尿科診所營運管理", "醫療團隊與病患服務流程", "跨界交流"], "edge": "順挺泌尿科診所，專注泌尿科與男性健康照護。", "offers": ["診所營運與管理經驗", "泌尿與男性健康領域的合作窗口"], "needs": ["（請本人登入後補充）"], "contact": ""}}, {"code": "GL028", "name": "王瀞頤", "en": "", "group": "商界", "company": "上海美后健康管理諮詢／總經理", "table": 4, "p": {"intro": "上海美后健康管理諮詢總經理。", "strengths": ["兩岸健康管理市場", "跨境經營", "高端客群服務"], "edge": "上海美后健康管理諮詢有限公司。", "offers": ["兩岸健康產業觀點（待本人補充）"], "needs": ["（請本人登入後補充）"], "contact": ""}}, {"code": "GL029", "name": "陳翊榮", "en": "", "group": "商界", "company": "茶中文化／創辦人暨執行長", "table": 4, "p": {"intro": "發現茶（茶中文化）創辦人，醫科背景棄醫從商，把茶包做成年銷百萬包的品牌。", "strengths": ["醫科背景＋茶葉評鑑證照", "產品創新（30 秒冷泡茶、紅棗紅茶）", "契作零農藥的供應鏈"], "edge": "發現茶 2012 年成立，2019 年營收約 3,000 萬、賣出約 150 萬包茶包，曾獲全球華人創新創業大賽創新價值獎。", "offers": ["企業禮品與聯名茶飲", "台灣茶契作供應鏈", "電商與品牌經營經驗"], "needs": ["健康功效的醫師觀點", "企業福利與診所禮贈通路"], "contact": ""}}, {"code": "GL053", "name": "Justin", "en": "", "group": "商界", "company": "Repos訂製西服／執行長", "table": 7, "p": {"intro": "Repos 瑞波士訂製西服主理人，在台中推廣紳士文化。", "strengths": ["量身訂製與版型專業", "新郎、婚禮與形象西服", "一對一高端客戶經營"], "edge": "Repos 瑞波士位於台中五權西三街，專做訂製西服與紳士風格顧問。", "offers": ["專業人士形象打造（醫師、講者、創業家）", "企業與團體制服／禮服", "高端客戶人脈"], "needs": ["醫師與企業主客群", "中北部異業合作"], "contact": ""}}, {"code": "GL044", "name": "李亦倫", "en": "", "group": "商界", "company": "林口微笑親子耳鼻喉科診所／院長", "table": 6, "p": {"intro": "林口微笑親子耳鼻喉科院長李亦倫 Allen，同時經營部落格與 YouTube。", "strengths": ["鼻塞微創手術、耳石復位、睡眠呼吸中止", "專業聽力室與兒童耳鼻喉照護", "醫師自媒體（李亦倫醫師的微笑筆記）"], "edge": "林口微笑親子耳鼻喉科以親子友善為定位，深耕林口家庭客群，設有專業聽力室。", "offers": ["兒童耳鼻喉、聽力與睡眠衛教", "醫師自媒體經營經驗", "林口親子家庭社群"], "needs": ["親子品牌與教育場域合作", "診所數位化與 AI 工具"], "contact": ""}}, {"code": "GL005", "name": "林維婕", "en": "Rima Lin", "group": "商界", "company": "浩富聯合會計師事務所／會計師", "table": 1, "p": {"intro": "浩富集團（浩富聯合會計師事務所）會計師 Rima Lin。", "strengths": ["稅務會計與企業財務健檢", "資產、信託、保險與遺贈規劃", "兩岸與美國稅務、境外公司"], "edge": "浩富集團 HWG 服務涵蓋台灣與中國財稅、美國稅務、境外公司、信託與 ESG 永續報告。", "offers": ["募資前財務整理與公司架構", "診所與家族的傳承節稅規劃", "ESG 永續報告"], "needs": ["新創與醫療院所客戶", "跨境業務夥伴"], "contact": ""}}, {"code": "GL054", "name": "鄒翔之", "en": "Shawn", "group": "商界", "company": "ĒSEN伊生醫療／共同創辦人暨營運長", "table": 7, "p": {"intro": "ĒSEN 伊生共同創辦人暨營運長 Shawn，用數據做預防醫學與抗老。", "strengths": ["醫療新創營運與規模化", "數據化健康評估與抗老服務設計", "跨醫療與科技的溝通"], "edge": "伊生 ĒSEN 主打「生活醫學」與預防醫學，信義區設旗艦，以數據追蹤做個人化抗老。", "offers": ["預防醫學與抗老方案", "高端健康會員模式", "醫療新創營運經驗"], "needs": ["合作醫師與檢測夥伴", "企業健康方案客戶"], "contact": ""}}, {"code": "GL019", "name": "賴佩霞", "en": "", "group": "商界", "company": "恆安法律事務所／主持律師", "table": 3, "p": {"intro": "恆安法律事務所主持律師，家事與家族信託專長。", "strengths": ["家事法專科（法扶家事專科律師）", "家族信託與高齡金融規劃顧問", "前高院法官助理、交大陽明家事法講師"], "edge": "恆安法律事務所提供企業法律顧問、家事與家族傳承規劃，賴律師亦為關鍵評論網專欄作者。", "offers": ["合作契約與股東協議審閱", "家族信託與傳承規劃", "醫療糾紛與企業法務諮詢"], "needs": ["企業與醫師客戶", "高資產家族轉介"], "contact": ""}}, {"code": "GL037", "name": "劉得元", "en": "", "group": "商界", "company": "元式有限公司／總監", "table": 2, "p": {"intro": "元式生活創辦人元哥 Cros，網路上人稱「家電教父」。", "strengths": ["家電與精品家電選品評測", "YouTube「家電教父元哥」等高信任社群", "團購與導購"], "edge": "元式有限公司（元式生活）以家電選品、評測、團購與精品家電顧問聞名。", "offers": ["家電與居家產品選品", "社群團購與導購通路", "產品評測與內容曝光"], "needs": ["醫療與健康專業背書", "健康家電題材合作"], "contact": ""}}, {"code": "GL038", "name": "楊志偉", "en": "", "group": "商界", "company": "圖爾思／董事長", "table": 5, "p": {"intro": "圖爾思生技與拜爾國際董事長，主攻外泌體製程與臨床轉譯。", "strengths": ["生技企業經營與策略", "外泌體（EV）製程與臨床轉譯", "學研合作（含長庚體系）"], "edge": "圖爾思生技深耕精準微生物體分析與外泌體技術，拜爾國際延伸產品與市場。", "offers": ["外泌體與再生醫學技術合作", "生技產業與學研資源", "臨床試驗與產品化路徑"], "needs": ["臨床合作醫師與醫美、再生醫療院所", "市場與通路夥伴"], "contact": ""}}, {"code": "GL009", "name": "陳香卉", "en": "凱西", "group": "商界", "company": "鼎富食品有限公司／行銷", "table": 2, "p": {"intro": "鼎富食品（1986 年創立）行銷凱西，珍珠奶茶原物料 30 多年老廠。", "strengths": ["食品行銷與品牌（自有品牌 BUBBLEPHI）", "外銷市場經驗（美、韓、越、日）", "大型連鎖手搖飲供應"], "edge": "鼎富食品是珍奶原物料供應商，自有品牌 BUBBLEPHI 外銷多國。", "offers": ["飲品原物料與 OEM 合作", "外銷通路經驗", "餐飲連鎖供應鏈"], "needs": ["健康飲品配方的專業背書", "新通路與聯名"], "contact": ""}}, {"code": "GL006", "name": "謝雅玉", "en": "", "group": "商界", "company": "惟傑品牌策略顧問／執行長", "table": 1, "p": {"intro": "惟傑品牌策略顧問執行長。", "strengths": ["品牌策略與定位", "企業溝通", "跨界交流"], "edge": "惟傑品牌策略顧問。", "offers": ["品牌健檢與 Pitch 敘事（待本人補充）"], "needs": ["（請本人登入後補充）"], "contact": ""}}, {"code": "GL010", "name": "Dwight", "en": "", "group": "商界", "company": "楊桃美食網／執行長、徠澳生鮮供應鏈平台／創辦人", "table": 2, "p": {"intro": "楊桃美食網執行長、徠澳生鮮供應鏈平台創辦人 Dwight。", "strengths": ["美食內容與流量經營（約 2.7 萬道免費食譜）", "出版、電商與影音教學", "生鮮供應鏈平台"], "edge": "楊桃文化擁有食譜網站、食譜書出版與楊桃購物網；徠澳經營生鮮供應鏈。", "offers": ["美食與健康飲食內容曝光", "生鮮與食材供應鏈", "平台型商業模式經驗"], "needs": ["營養與醫師專業內容", "企業團膳與診所客戶"], "contact": ""}}, {"code": "GL011", "name": "Abby", "en": "", "group": "商界", "company": "C'FINE舒飯健康餐盒／執行長", "table": 2, "p": {"intro": "C'FINE 舒飯健康餐盒執行長 Abby，用舒肥工法做健康餐盒。", "strengths": ["健康餐產品開發", "外送平台與門市營運（竹北起家、內湖展店）", "企業訂餐與訂閱"], "edge": "C'FINE 舒飯健康餐盒以舒肥工法主打健康飲食。", "offers": ["健康餐盒與企業團餐", "飲食控制與減重餐方案", "外送與門市營運經驗"], "needs": ["醫師、營養師合作開發菜單", "減重門診與健管客群"], "contact": ""}}, {"code": "GL061", "name": "江芃萱", "en": "", "group": "商界", "company": "NEUROWATT／Co founder", "table": 8, "p": {"intro": "NEUROWATT 共同創辦人。", "strengths": ["跨界交流", "（請本人補充）", "（請本人補充）"], "edge": "NEUROWATT 共同創辦人（公司介紹待本人補充）。", "offers": ["（請本人登入後補充）"], "needs": ["（請本人登入後補充）"], "contact": ""}}, {"code": "GL020", "name": "鍾湘濡", "en": "", "group": "商界", "company": "海博集團／執行長", "table": 5, "p": {"intro": "時尚與親子部落客「小湘」，選物電商 COBIE 創辦人。", "strengths": ["時尚與親子內容創作（小湘親子育兒生活）", "女性與媽媽社群影響力", "選物電商經營"], "edge": "海博有限公司經營選物電商 COBIE，具時尚、親子客群與內容導購力。", "offers": ["女性與親子社群曝光", "選物電商通路", "KOL 內容合作"], "needs": ["醫師專業背書", "女性健康與保養題材"], "contact": ""}}, {"code": "GL045", "name": "李海碩", "en": "", "group": "商界", "company": "葳格國際學校／總校長", "table": 6, "p": {"intro": "葳格國際學校總校長李海碩，台中最大教育集團之一的掌舵者。", "strengths": ["數位學習與 AI 時代教育（交大教育所數位學習）", "密涅瓦大學決策分析碩士", "國際教育與語言教學（前國際語言處處長）"], "edge": "葳格教育集團涵蓋國小到高中，拓點彰化鹿港，家長社群龐大。", "offers": ["校園與家長社群", "教育合作、講座與 AI 課程", "國際教育資源"], "needs": ["學童健康專業合作", "AI 教育工具"], "contact": ""}}, {"code": "GL062", "name": "詹茹惠", "en": "Stephanie Chan", "group": "商界", "company": "Blueseeds／創辦人", "table": 1, "p": {"intro": "芙彤園 Blueseeds 創辦人 Stephanie，草本芳療清潔保養品牌。", "strengths": ["產品開發（草本、芳療、清潔保養）", "電商營運與外銷", "前科技公司董事長的經營底子"], "edge": "芙彤園以天然草本芳療清潔保養為定位，年營收約 3,000 萬並銷往海外。", "offers": ["天然保養品開發與代工經驗", "電商與海外通路", "聯名商品合作"], "needs": ["醫師與皮膚專業背書", "實體通路"], "contact": ""}}, {"code": "GL046", "name": "詹秀葳", "en": "Anny", "group": "商界", "company": "Otto2藝術美學／執行長", "table": 6, "p": {"intro": "Otto2 藝術美學創辦人 Anny 姐，兒童美術教育連鎖品牌。", "strengths": ["美感教育與課程設計", "連鎖與兩岸加盟經營", "Podcast「AnnyTime 生活美學」"], "edge": "Otto2 是兒童美術教育連鎖，曾虧損近億仍堅持經營，擁有大量家長社群。", "offers": ["親子與兒童客群", "美感課程與活動合作", "加盟體系經驗"], "needs": ["兒童健康專業合作", "數位化工具"], "contact": ""}}, {"code": "GL039", "name": "曾琴雁", "en": "", "group": "醫界", "company": "挺立康側彎治療／總院長", "table": 5, "p": {"intro": "挺立康脊柱側彎國際醫療中心創辦人，出身台北榮總的物理治療專家。", "strengths": ["原發性脊椎側彎非手術治療", "BSPTS 官方認證講師", "跨國培訓（亞太區側彎矯正培訓中心）"], "edge": "挺立康 2016 年創立於竹北，2023 年在台北車站設旗艦中心，接待海外病患並培訓醫師、物理治療師與輔具師。", "offers": ["側彎篩檢與評估", "醫療人員培訓", "國際病患與學童家長社群"], "needs": ["學校與家長通路", "數位照護與 AI 影像工具"], "contact": ""}}, {"code": "GL030", "name": "高堯楷", "en": "", "group": "醫界", "company": "台北大安中醫診所／執行長", "table": 4, "p": {"intro": "台北大安中醫診所主持醫師，暢銷書《養氣》作者。", "strengths": ["中西醫整合（中國醫大中醫系、陽明腦科學）", "氣功、針灸與腦科學結合", "慢性疼痛、睡眠與自律神經失調"], "edge": "高醫師著有《養氣》《養心》等書，開發呼吸與身心 App，做過 TEDx 演講，並投入母校獎學金。", "offers": ["身心整合與壓力管理講座", "數位健康 App 經驗", "出版與媒體資源"], "needs": ["企業健康方案合作", "可追蹤的數位醫療工具"], "contact": ""}}, {"code": "GL055", "name": "張聰麒", "en": "", "group": "醫界", "company": "遠見眼科／院長", "table": 7, "p": {"intro": "遠見眼科總院長，被稱為「台灣 LBV 老花雷射之父」。", "strengths": ["近視雷射與老花雷射（LBV）", "白內障手術", "眼科醫學會年會示範直播手術"], "edge": "遠見眼科設台北 101 旗艦院區，投入逾億元設備，有逾百位醫師前來諮詢，被稱為「醫師的醫師」。", "offers": ["視力矯正與老花雷射專業", "高端客群服務經驗", "眼底影像與健康資料的應用觀點"], "needs": ["企業 VIP 客群", "高端異業合作"], "contact": ""}}, {"code": "GL021", "name": "陳彥宏", "en": "", "group": "醫界", "company": "樂的牙醫體系／總院長", "table": 3, "p": {"intro": "樂的醫療體系創辦人、樂沃矯正牙醫院長，齒顎矯正專長。", "strengths": ["齒顎矯正與青少年矯正", "多院所牙醫體系經營", "醫療 AI 與共同決策的觀點"], "edge": "樂的牙醫體系經營多家院所並持續產出衛教專欄，陳醫師也參與白袍人生學院的醫療 AI 藍圖。", "offers": ["連鎖牙醫經營 know-how", "矯正專業與衛教內容", "醫療 AI 導入經驗"], "needs": ["展店與管理工具", "AI 營運夥伴"], "contact": ""}}, {"code": "GL040", "name": "吳政誼", "en": "", "group": "醫界", "company": "嘉韻診所／院長", "table": 5, "p": {"intro": "嘉義嘉韻骨科復健科院長，開過上千台刀後回鄉建立「一套系統」。", "strengths": ["骨科與骨質疏鬆（前嘉基骨鬆中心主任）", "PRP 增生療法與超音波導引注射", "診所制度化經營"], "edge": "嘉韻骨科復健科以骨科與復健科雙專科一站式照護，吳醫師曾在華山論劍與白袍人生學院分享經營。", "offers": ["骨科與骨鬆專業", "診所制度與 SOP 經驗", "嘉義在地醫療網絡"], "needs": ["病人教育與陪伴工具", "再生醫療技術夥伴"], "contact": ""}}, {"code": "GL041", "name": "許芳偉", "en": "", "group": "醫界", "company": "健立診所／醫療長暨院長", "table": 5, "p": {"intro": "健立診所醫療長，微創脊椎與疼痛治療專家。", "strengths": ["脊椎外科專科、微創脊椎內視鏡", "PRP、PRF 再生治療", "肩頸、關節退化與運動傷害"], "edge": "健立醫療在台北松山（小巨蛋旁），整合骨科、疼痛、再生醫學與整形重建，另有 MCS+ 血液淨化等預防醫學項目。", "offers": ["脊椎與疼痛專業", "再生醫療與高階設備", "台灣脊椎側彎照護協會理事"], "needs": ["企業健康與高端客群", "異業合作"], "contact": ""}}, {"code": "GL012", "name": "黃天佑", "en": "", "group": "醫界", "company": "全裕診所／院長", "table": 2, "p": {"intro": "肝膽胃腸科醫師，陽明醫學系、公衛博士。", "strengths": ["肝膽胃腸疾病與內視鏡", "醫學倫理與醫學教育（北京協和客座講師）", "健康衛教寫作"], "edge": "黃醫師曾任亞東醫院肝膽胃腸科主治醫師，現於全裕診所，也在康博診所看診。", "offers": ["腸胃與代謝健康專業", "醫學教育與倫理觀點", "健康衛教內容"], "needs": ["健康食品與飲食夥伴", "企業健檢客戶"], "contact": ""}}, {"code": "GL047", "name": "呂弘鈞", "en": "", "group": "醫界", "company": "仁邑診所／主治醫師", "table": 6, "p": {"intro": "耳鼻喉科醫師 Will Lu，兼顧兒科與醫美。", "strengths": ["耳鼻喉科臨床專業", "兒童耳鼻喉照護", "醫美"], "edge": "台中沙鹿一帶執業，跨耳鼻喉、兒科與醫美。", "offers": ["耳鼻喉與過敏衛教", "中部家庭客群"], "needs": ["異業合作", "數位行銷"], "contact": ""}}, {"code": "GL056", "name": "王曜", "en": "", "group": "醫界", "company": "建良耳鼻喉科診所／副院長", "table": 7, "p": {"intro": "建良耳鼻喉科副院長，也是醫師聯盟健康筆記作者。", "strengths": ["耳鼻喉科臨床專業", "睡眠呼吸與鼻過敏", "健康衛教寫作"], "edge": "建良耳鼻喉科位於新北中和，王醫師也在康博診所看診。", "offers": ["耳鼻喉與睡眠衛教", "社區病患網絡", "衛教內容"], "needs": ["睡眠產業夥伴", "數位化工具"], "contact": ""}}, {"code": "GL007", "name": "葉艾芸", "en": "", "group": "醫界", "company": "京萃美學診所／院長", "table": 1, "p": {"intro": "高雄京萃美學診所院長，家醫科背景、自然感抗老。", "strengths": ["家醫科＋醫美雙專業", "音波拉提與注射微整", "自然感抗老規劃"], "edge": "京萃美學診所位於高雄左營，療程含音波拉提、微整與整形外科。", "offers": ["抗老與醫美專業", "南部高端女性客群", "整合式健康美學方案"], "needs": ["保養品牌合作", "品牌行銷"], "contact": ""}}, {"code": "GL022", "name": "王仁昌", "en": "", "group": "醫界", "company": "聯弘診所／院長", "table": 3, "p": {"intro": "嘉義聯弘診所院長，疼痛科專業。", "strengths": ["疼痛醫學與介入注射", "慢性疼痛管理", "跨科整合"], "edge": "聯弘診所位於嘉義市西區，提供疼痛注射等治療。", "offers": ["疼痛管理專業", "嘉義在地醫療網絡", "臨床合作"], "needs": ["再生醫療技術", "病患導流"], "contact": ""}}, {"code": "GL031", "name": "劉佳祐", "en": "", "group": "醫界", "company": "昌盛堂中醫診所／院長", "table": 4, "p": {"intro": "昌盛堂中醫院長，陽明交大中醫系師資、親子天下線上課講師。", "strengths": ["中醫兒科與家庭調理", "教學（陽明交大中醫系）", "親子衛教（親子天下、早安健康作者）"], "edge": "昌盛堂中醫診所長期產出衛教內容，深受家長信任。", "offers": ["中醫親子衛教與課程", "媒體與出版資源", "中醫調理專業"], "needs": ["親子品牌與教育場域", "數位化"], "contact": ""}}, {"code": "GL057", "name": "黃品叡", "en": "", "group": "醫界", "company": "大甲李綜合醫院／碎石中心主任", "table": 7, "p": {"intro": "大甲李綜合醫院碎石中心主任，泌尿科與男性健康專家。", "strengths": ["泌尿結石與碎石治療", "男性健康專業門診", "媒體衛教（自由健康網、廣播）"], "edge": "李綜合醫院為中部區域醫院；黃醫師另經營男性健康品牌網站。", "offers": ["泌尿與男性健康專業", "醫院端合作", "男性健康內容"], "needs": ["男性健康產品夥伴", "健管與企業客戶"], "contact": ""}}, {"code": "GL032", "name": "鄭晴", "en": "", "group": "醫界", "company": "好晴天身心診所／院長", "table": 4, "p": {"intro": "好晴天身心診所院長，劍橋流行病學碩士、腦刺激治療專家。", "strengths": ["一般、兒童與老年精神醫學", "rTMS、deep TMS 等腦刺激治療", "睡眠醫學（賓州大學認證）"], "edge": "好晴天身心診所在台中潭子、中科、文心共 3 院區，提供 TMS 與心理諮商。", "offers": ["職場心理健康與 EAP", "壓力與睡眠衛教", "腦刺激治療專業"], "needs": ["企業客戶", "數位心理健康工具"], "contact": ""}}, {"code": "GL023", "name": "沈瑞文", "en": "", "group": "醫界", "company": "貝瑞牙醫診所／院長", "table": 3, "p": {"intro": "永和貝瑞牙醫院長，著有《「植」得一口好牙》。", "strengths": ["植牙與 4D 導航植牙", "全口重建", "衛教出版"], "edge": "貝瑞牙醫診所位於新北永和，沈醫師出版植牙專書。", "offers": ["植牙專業與衛教", "出版經驗", "雙北病患網絡"], "needs": ["品牌行銷", "數位工具"], "contact": ""}}, {"code": "GL033", "name": "李俊廷", "en": "", "group": "醫界", "company": "艾苜中醫診所／院長", "table": 4, "p": {"intro": "艾苜中醫院長，中醫兒科與過敏專長，個人站「育兒把脈手」。", "strengths": ["中醫內科與針灸雙專科", "兒童成長、過敏與中醫兒科", "義守大學學士後中醫系兼任講師"], "edge": "艾苜中醫重視年輕醫師培訓與病例討論，李醫師也是白袍人生學院中醫月版主。", "offers": ["中醫兒科衛教", "診所團隊培訓經驗", "醫療 AI 的中醫觀點"], "needs": ["親子品牌與教育場域", "AI 工具"], "contact": ""}}, {"code": "GL024", "name": "劉立德", "en": "", "group": "醫界", "company": "桃園晶曜／中壢晶睿／日三牙醫體系／院長暨共同創辦人", "table": 3, "p": {"intro": "日三牙醫體系共同經營者，從一家做到五家院所。", "strengths": ["牙醫合夥制度設計", "開業、管理與財務制度", "醫療品牌經營"], "edge": "日三牙醫體系含桃園晶曜、中壢晶睿、晶悅等院所，劉醫師強調合夥制度要先說清楚。", "offers": ["合夥與開業經驗", "連鎖牙醫管理", "醫師共學社群"], "needs": ["展店資源", "AI 營運工具"], "contact": ""}}, {"code": "GL048", "name": "吳秋煙", "en": "", "group": "醫界", "company": "貝爾診所／院長", "table": 6, "p": {"intro": "台北士林貝爾診所院長，小兒科專業。", "strengths": ["兒童健康與發展", "疫苗與預防醫學", "家長溝通"], "edge": "貝爾診所位於台北士林，深耕社區兒科。", "offers": ["兒童健康衛教", "士林家庭社群", "醫師觀點的產品驗證"], "needs": ["親子品牌合作", "數位化"], "contact": ""}}, {"code": "GL049", "name": "林俊宇", "en": "", "group": "醫界", "company": "潤宇堂中醫診所／院長", "table": 6, "p": {"intro": "板橋潤宇堂中醫院長。", "strengths": ["中醫內科與身心調理", "體質調理", "衛教寫作"], "edge": "潤宇堂中醫以「溫潤之法調身心之和」為理念，位於新北板橋。", "offers": ["中醫調理專業", "雙北病患網絡", "健康講座"], "needs": ["品牌與通路", "數位化"], "contact": ""}}, {"code": "GL034", "name": "艾莉絲", "en": "", "group": "醫界", "company": "潤中醫診所／院長", "table": 4, "p": {"intro": "「艾莉絲學姊」，中醫皮膚科專科醫師、YouTuber。", "strengths": ["中醫皮膚科（濕疹、異位性皮膚炎）", "美顏針（台灣顏面針灸醫學會）", "醫師自媒體與 YouTube"], "edge": "潤中醫診所位於台北中山區，艾莉絲醫師透過自媒體累積大量粉絲。", "offers": ["中醫皮膚與美顏專業", "自媒體與社群曝光", "保養品牌合作經驗"], "needs": ["保養與草本品牌夥伴", "品牌行銷"], "contact": ""}}, {"code": "GL058", "name": "林智俊", "en": "", "group": "醫界", "company": "晶悅牙醫／日三牙醫／院長暨總院長", "table": 7, "p": {"intro": "日三牙醫體系總院長，中壢晶悅牙醫院長。", "strengths": ["牙醫體系管理", "植牙與全口重建", "診所數位化（LINE 約診提醒）"], "edge": "晶悅牙醫導入 LINE 約診提醒提升到診率，是日三牙醫體系核心院所。", "offers": ["連鎖牙醫管理", "診所數位化經驗", "桃園在地網絡"], "needs": ["展店資源", "AI 營運工具"], "contact": ""}}, {"code": "GL063", "name": "王儷璇", "en": "", "group": "醫界", "company": "康心美婦診所／院長", "table": 8, "p": {"intro": "康心美婦診所醫師，女性整合醫學與私密健康。", "strengths": ["婦產科專科（前台北慈濟婦產部主治）", "私密健康與產後修復", "醫學美容與抗衰"], "edge": "康心美婦診所位於台北中山區，整合私密健康、醫美、更年期與減重。", "offers": ["女性健康與私密照護專業", "女性客群", "醫美與抗衰方案"], "needs": ["女性品牌合作", "品牌行銷"], "contact": ""}}, {"code": "GL013", "name": "連思涵", "en": "", "group": "醫界", "company": "昕晴診所／心臟科醫師", "table": 2, "p": {"intro": "台南昕晴診所醫師，心臟內科與高齡醫學背景。", "strengths": ["心臟內科與內科", "高齡醫學（成大醫院高齡醫學部）", "慢性病與預防醫學"], "edge": "昕晴診所位於台南東區，心臟科與內科為主。", "offers": ["心血管與高齡健康衛教", "台南在地網絡", "慢病管理"], "needs": ["健康管理夥伴", "數位化"], "contact": ""}}, {"code": "GL014", "name": "黃煜晏", "en": "", "group": "醫界", "company": "好日子診所／院長", "table": 2, "p": {"intro": "好日子診所院長，也是「非洲魔術醫師 Eason」。", "strengths": ["家庭醫學與全人照護", "國際醫療服務（非洲）", "魔術表演與醫病溝通"], "edge": "好日子診所以溫暖的社區家醫為定位，黃醫師曾赴非洲行醫並以魔術推廣衛教。", "offers": ["社區家醫與慢病管理", "衛教活動與表演", "公益與國際醫療經驗"], "needs": ["企業健康講座合作", "數位化"], "contact": ""}}, {"code": "GL025", "name": "林建佑", "en": "", "group": "醫界", "company": "桃園京鼎牙醫／院長", "table": 3, "p": {"intro": "桃園京鼎牙醫院長，All-on-4 全口重建與導航植牙。", "strengths": ["All-on-4 全口重建", "導航植牙（Nobel Biocare 認證）", "醫師 YouTube「MVP 牙醫」"], "edge": "京鼎牙醫為桃園 All-on-4 全口重建及導航植牙中心，林院長受康健雜誌專訪。", "offers": ["植牙與全口重建專業", "醫師自媒體經驗", "桃園在地網絡"], "needs": ["高端客群", "品牌行銷"], "contact": ""}}, {"code": "GL064", "name": "周宛儀", "en": "", "group": "醫界", "company": "真心皮膚科／院長", "table": 8, "p": {"intro": "台中真心皮膚科院長，皮膚科與兒童皮膚。", "strengths": ["皮膚科專科與醫學美容", "兒童皮膚", "衛教寫作（痘痘、玫瑰斑、落髮）"], "edge": "真心皮膚科位於台中北區，持續產出皮膚衛教文章。", "offers": ["皮膚與保養專業", "台中客群", "衛教內容"], "needs": ["保養品牌合作", "品牌行銷"], "contact": ""}}, {"code": "GL042", "name": "林家億", "en": "", "group": "醫界", "company": "億安診所／院長", "table": 5, "p": {"intro": "新竹億安診所院長，疼痛與慢性病的全人照護。", "strengths": ["神經內科與疼痛", "慢性病與糖尿病照護", "診所數位化（LINE 串接病歷系統）"], "edge": "億安診所以「五全」全人照護為核心，導入數位工具後線上掛號率由 9% 升到超過 30%。", "offers": ["疼痛與慢病專業", "診所數位轉型案例", "新竹在地網絡"], "needs": ["AI 與數位健康工具", "企業健康客群"], "contact": ""}}, {"code": "GL015", "name": "張雅婷", "en": "", "group": "醫界", "company": "台安醫院／小兒科・肥胖・睡眠專科主治醫師", "table": 2, "p": {"intro": "臺安醫院小兒過敏免疫科主治醫師，關注兒童肥胖與睡眠。", "strengths": ["兒童過敏與免疫", "兒童肥胖與體重管理", "兒童睡眠"], "edge": "臺安醫院設有體重管理中心，張醫師撰寫兒童肥胖衛教。", "offers": ["兒童過敏、肥胖、睡眠衛教", "醫院端合作", "家長溝通"], "needs": ["親子品牌與教育場域", "健康飲食夥伴"], "contact": ""}}, {"code": "GL016", "name": "邱雅笙", "en": "", "group": "醫界", "company": "五甲馬光中醫／醫師", "table": 5, "p": {"intro": "五甲馬光中醫醫師，馬光是全台最大中醫連鎖之一。", "strengths": ["中醫臨床", "體質調理", "連鎖體系經驗"], "edge": "馬光中醫為上市集團（馬光-KY）旗下全台連鎖品牌。", "offers": ["中醫調理專業", "大型連鎖中醫經驗", "社區病患網絡"], "needs": ["品牌與通路", "數位化"], "contact": ""}}, {"code": "GL065", "name": "鍾芝函", "en": "", "group": "醫界", "company": "康乃心婦產科診所／醫療事業品牌總監", "table": 8, "p": {"intro": "台南康乃心婦產科醫療事業品牌總監。", "strengths": ["醫療品牌行銷", "婦產與醫美服務", "產後與月子服務"], "edge": "康乃心婦產科位於台南安平，結合婦產與月子中心。", "offers": ["醫療品牌行銷經驗", "台南女性與親子客群", "婦產醫美方案"], "needs": ["品牌與數位行銷工具", "異業合作"], "contact": ""}}, {"code": "GL002", "name": "張益豪", "en": "", "group": "特別貴賓", "company": "沐橙診所／院長、白袍人生學院／創辦人", "table": 1, "p": {"intro": "耳鼻喉頭頸外科醫師，沐橙診所院長、白袍人生學院創辦人，本次共同主持人。", "strengths": ["跨專科醫師社群（開業、品牌、自媒體、醫病溝通）", "醫療 AI 藍圖（號召 21 位醫療專業者共創）", "短影音與自媒體經營"], "edge": "白袍人生學院串連全台醫師，辦華山論劍、主題月與開業三部曲課程。", "offers": ["醫師社群與人脈", "醫療教育與活動平台", "跨科合作"], "needs": ["企業夥伴與贊助", "商業模式資源"], "contact": ""}}, {"code": "GL001", "name": "Lion", "en": "", "group": "PR99", "company": "老獅說媒體學院／創辦人", "table": 1, "p": {"intro": "老獅說媒體學院創辦人，本次共同主持人。", "strengths": ["媒體與內容策略", "個人品牌", "社群經營"], "edge": "老獅說媒體學院採審核制，三年超過 1,200 位學員。", "offers": ["媒體曝光與品牌教練", "內容製作", "學員與企業主社群"], "needs": ["合作講者", "企業客戶"], "contact": ""}}, {"code": "GL026", "name": "陳侯勳", "en": "", "group": "PR99", "company": "磐石資本、D&A Realty／創辦人", "table": 3, "p": {"intro": "談判大叔陳侯勳，談判顧問、租賃型房地產投資者。", "strengths": ["談判與交易（7-11、富邦金、遠傳、L'Oréal 指定談判培訓顧問）", "不動產投資（兩岸輔導逾 106 億投資案）", "天使投資與出版（《頂尖投資人都在學的被動談判術》等）"], "edge": "D&A Realty 與磐石資本涵蓋不動產與投資，陳侯勳亦為大大學院講師。", "offers": ["談判與交易諮詢", "資本與不動產資源", "企業談判培訓"], "needs": ["優質投資案", "合作夥伴"], "contact": ""}}, {"code": "GL059", "name": "黃士豪", "en": "Will", "group": "PR99", "company": "Good Whale／執行長、共同創辦人", "table": 4, "p": {"intro": "Good Whale 執行長暨共同創辦人，財商教育科技。", "strengths": ["財商教育與理財知識", "教育科技產品（AI 理財管家）", "國際合作（UNDP、新加坡國大）"], "edge": "Good Whale 前身為 8VI 教育事業，提供 AI 記帳理財與理財課程。", "offers": ["財商教育課程", "教育科技平台經驗", "新創與募資經驗"], "needs": ["教育場域與家長社群", "企業員工福利合作"], "contact": ""}}, {"code": "GL066", "name": "Jessie", "en": "", "group": "PR99", "company": "沃醫學／執行長", "table": 8, "p": {"intro": "沃醫學執行長 Jessie 黃千容，醫美與健康醫學設備耗材整合者。", "strengths": ["醫美、整形外科設備與耗材代理", "法規、教育訓練與售後", "從 4 人做到啟動 IPO"], "edge": "沃醫學近 20 年，黃千容獲世界十大傑出華商婦女華冠獎，也是女性創業飛雁計畫創業大使。", "offers": ["醫美設備與耗材資源", "醫師與診所網絡", "法規與教育訓練"], "needs": ["企業夥伴", "新事業"], "contact": ""}}, {"code": "GL050", "name": "Summer", "en": "", "group": "PR99", "company": "蒔光正好／執行長、AI商業教練", "table": 6, "p": {"intro": "蒔光正好執行長 Summer，親子選物品牌與 AI 商業教練。", "strengths": ["親子共遊與居家選物（理理、玩玩、MNTL 磁力片代理）", "AI 商業應用教練", "實體＋網路＋VIP 會員經營"], "edge": "蒔光正好（夏采貿易）經營親子選物與代理品牌。", "offers": ["親子育兒社群", "AI 導入陪跑與工作坊", "代理與選物經驗"], "needs": ["兒科與家庭健康專業", "教育場域合作"], "contact": ""}}, {"code": "GL003", "name": "Lulu", "en": "", "group": "PR99", "company": "邦鉑科技／執行長、宇創系統整合科技、心偲教育／創辦人", "table": 1, "p": {"intro": "邦鉑科技執行長許妙渝 Lulu，也是宇創系統整合科技與心偲教育創辦人，本次導讀人。", "strengths": ["組織領導與人才策略（導入 OKR、ERP，年投入近 700 萬教育訓練）", "AI 地端部署與 AI 應用解決方案（AI 智能監控、會議智能 SENZFOR）", "網路通訊與資訊安全（防駭、入侵偵測、ISO 27001）"], "edge": "邦鉑科技 2016 年創立，專做資訊系統整合、資安、監控與工規軍規強固型客製產品，服務政府機敏單位；許妙渝獲第 14 屆女性創業菁英獎卓越經營組。", "offers": ["地端 AI 與 AI 應用導入", "網路通訊、資安與監控整合方案", "組織領導、人才策略與企業共學社群（上百家）", "Pitch Deck 指導"], "needs": ["醫療與企業客戶", "策略夥伴"], "contact": ""}}, {"code": "GL043", "name": "Gary", "en": "", "group": "PR99", "company": "昕澄健康管理中心／總院長", "table": 5, "p": {"intro": "昕澄健康管理中心總院長 Gary 林耿億，打造全台最高的健檢中心。", "strengths": ["高端健檢與預防醫學", "抗老與再生醫療（源自康澄、沐澄診所團隊）", "全基因檢測"], "edge": "昕澄 2025 年在台中國泰金融大樓 42–43 樓開幕，結合五星健檢、洲際酒店健康假期與米其林推薦健康餐。", "offers": ["高端健檢與健康管理", "高資產客群", "醫療網絡"], "needs": ["企業客戶", "異業合作"], "contact": ""}}, {"code": "GL035", "name": "AG", "en": "", "group": "PR99", "company": "金帝國際／執行長", "table": 7, "p": {"intro": "金帝國際執行長，經營高端二手汽車與跑車。", "strengths": ["高端汽車買賣與鑑價（如 Porsche 等總代理車款）", "高資產客戶經營", "精品級服務體驗"], "edge": "金帝國際專營高端二手汽車與跑車，客群為高資產人士與企業主。", "offers": ["高資產客戶人脈", "精品車款與企業用車", "高端會員活動合作"], "needs": ["高端異業聯名", "醫療與健康 VIP 服務"], "contact": ""}}, {"code": "GL008", "name": "Edgar", "en": "", "group": "PR99", "company": "SparkLabs Taiwan／創辦人暨管理合夥人", "table": 1, "p": {"intro": "SparkLabs Taiwan 創辦人暨管理合夥人 Edgar 邱彥錡。", "strengths": ["早期投資判斷", "加速器與新創輔導", "國際創投網絡（Stanford GSB 進修）"], "edge": "SparkLabs Taiwan 為國際加速器網絡在台據點。", "offers": ["早期投資與加速器", "Pitch 回饋", "國際創投人脈"], "needs": ["優質新創", "產業專家"], "contact": ""}}, {"code": "GL051", "name": "徐暘智", "en": "YC", "group": "PR99", "company": "逗點集團／執行長", "table": 6, "p": {"intro": "逗點集團執行長 YC，經營 7 個教育與健康品牌。", "strengths": ["教育事業經營（逗點教室、黑洞科學、夫子一對一、富比逗）", "創新教育與藝術推廣", "醫療事業（木子診所、大謙堂）"], "edge": "逗點集團總部在桃園，有 2 間診所、10 間直營分校、每年約 50 個合作單位。", "offers": ["教育資源與場域", "家長社群", "課程與講座合作"], "needs": ["兒童健康專業合作", "AI 教育工具"], "contact": ""}}, {"code": "GL017", "name": "魏幸怡", "en": "", "group": "PR99", "company": "麻葉餐飲集團／執行長、飛花落院／創辦人", "table": 2, "p": {"intro": "麻葉餐飲集團執行長魏姊（魏幸怡），飛花落院創辦人。", "strengths": ["餐飲品牌經營 28 年（麻葉茶館、八豆食府、MOMO PASTA、一頭牛）", "空間與體驗設計（飛花落院，千坪、全台最難訂之一）", "茶道與花道"], "edge": "麻葉餐飲集團橫跨多個餐飲品牌，飛花落院位於台中新社。", "offers": ["餐飲與場地資源", "品牌體驗設計", "連鎖經營經驗"], "needs": ["健康飲食專業", "企業客戶"], "contact": ""}}, {"code": "GL111", "name": "黃冠華", "en": "Sunny Huang", "group": "特別貴賓", "company": "旭榮集團／執行董事、闊界盛宴／Speaker", "table": 1, "p": {"intro": "旭榮集團執行董事 Sunny，也是本次闊界盛宴的主講人。", "strengths": ["全球紡織供應鏈經營（紡織貿易、織造染整到成衣）", "以台灣為運籌中心的跨國產線管理與數位轉型", "永續製造（EP100、廠區太陽能、用水與能源回收）"], "edge": "旭榮集團 1975 年創立，供應 Adidas、Under Armour、PUMA、New Balance 等國際品牌，在中國、越南、柬埔寨與非洲設廠，2021 年成立永續發展委員會。", "offers": ["全球化經營與跨國工廠管理經驗", "品牌供應鏈與永續（ESG）實務", "傳產數位轉型的做法"], "needs": ["跨界創新與新事業合作", "AI 與數位工具夥伴"], "contact": ""}}, {"code": "GL067", "name": "楊琇惠", "en": "", "group": "商界", "company": "阿爾發金融科技／共同創辦人兼董事長", "table": 8, "p": {"intro": "阿爾發金融科技共同創辦人兼董事長，台灣機器人理財的先行者。", "strengths": ["外商金融 30 多年（曾任花旗、匯豐銀行資深副總裁）", "機器人理財與 AI 資產配置", "企業員工福利信託與機構資產管理（OCIO）"], "edge": "阿爾發 2017 年成立，是台灣首家專注機器人理財的投顧，採人機協作；曾獲金管會普惠金融金融科技活動第一名、2025 多元信託創新獎金質獎。", "offers": ["個人與診所、企業的資產配置觀點", "員工福利儲蓄信託方案", "金融科技創業與法規經驗"], "needs": ["企業與醫療院所客戶", "理財教育與通路合作"], "contact": ""}}, {"code": "GL068", "name": "陳櫟名", "en": "Buck", "group": "商界", "company": "赫本公關／合夥人", "table": 8, "p": {"intro": "赫本公關合夥人 Buck，專做品牌活動與公關策劃。", "strengths": ["品牌活動策劃與執行", "公關與媒體溝通", "異業合作整合"], "edge": "赫本公關（HAPPEN）主打線上活動策劃平台，讓活動流程數位化、標準化，宣稱服務超過百家品牌。（Buck 個人資料待本人補充）", "offers": ["品牌發表會、主題派對與企業活動", "媒體與網紅曝光資源", "異業合作串接"], "needs": ["品牌與企業客戶", "醫療與健康產業的活動合作"], "contact": ""}}, {"code": "GL069", "name": "林殿瑋", "en": "", "group": "醫界", "company": "潔林牙醫診所／院長", "table": 3, "p": {"intro": "竹北潔林牙醫院長，植牙專科醫師，在竹北執業近 20 年。", "strengths": ["人工植牙、美容假牙與全口重建", "植牙課程講師（中華民國臨床植體醫學會）", "牙周病專業（前中山醫大附醫牙周病科專科醫師）"], "edge": "潔林牙醫位於竹北縣政九路，提供植牙、牙周、假牙、矯正與兒童牙科；林院長也是新竹縣牙醫師公會常務理事，對紅酒很有研究。", "offers": ["植牙與全口重建專業", "診所經營管理經驗", "竹北、新竹在地醫療網絡"], "needs": ["診所數位化與 AI 工具", "異業合作與品牌行銷"], "contact": ""}}, {"code": "GL070", "name": "李渘崴", "en": "", "group": "醫界", "company": "南港寰宇診所／齒顎矯正專科醫師", "table": 7, "p": {"intro": "南港寰宇牙醫齒顎矯正專科醫師，專做隱形與數位矯正。", "strengths": ["齒顎矯正專科（中華民國齒顎矯正學會）", "隱適美與數位隱形矯正、MRC 功能性矯正", "北醫臨床牙醫研究所碩士"], "edge": "寰宇牙醫位於台北南港，特聘各大醫學中心專科醫師，配有 iTero 口掃、數位全口 X 光與顯微鏡等設備。", "offers": ["成人與兒童矯正專業", "數位矯正與口掃流程經驗", "南港在地病患網絡"], "needs": ["異業合作", "數位行銷"], "contact": ""}}], "themes": {"1": {"theme": "主桌｜美學醫療 × AI 與資本", "why": "兩位主持人、導讀人與創投夥伴坐主桌，搭配美學診所經營者、醫美醫師、品牌顧問與會計師：從品牌、AI、財務到募資一桌到位，也是示範組。"}, "2": {"theme": "健康飲食 × 代謝慢病", "why": "健康餐盒、生鮮供應鏈、食品行銷、餐飲集團與「家電教父」元式生活，搭配胃腸、家醫、心臟、小兒肥胖醫師，可設計「醫師處方式飲食訂閱＋居家健康廚房」。"}, "3": {"theme": "診所連鎖 × 資本與展店", "why": "多家牙醫體系負責人加上律師、不動產與資本談判專家，聚焦連鎖擴點、併購與合規。"}, "4": {"theme": "中醫養生 × 東方生活", "why": "四位中醫師與身心科，搭配茶文化、跨境健康管理與生技營運，適合做「身心調理＋茶飲／跨境健康旅程」。"}, "5": {"theme": "骨骼肌肉 × 再生與健康旅遊", "why": "側彎、骨科、神經科醫師與中醫，加上生技（外泌體／精準醫療）董事長、旅遊業與健康管理中心，可發展「再生醫療＋康復旅遊」。"}, "6": {"theme": "親子育兒 × 教育", "why": "小兒、親子耳鼻喉、中醫，搭配國際學校總校長、兒童藝術美學、逗點集團（教育）、蒔光正好（育兒品牌＋AI 商業教練）與 Good Whale（財商與教育科技），主打「家庭健康會員＋校園健康＋親子財商」。"}, "7": {"theme": "自費專科 × 營運創新", "why": "眼科、泌尿、耳鼻喉、牙科，加上醫療新創營運長、診所執行長、訂製西服與高端二手跑車，最適合做「高端男性健康與形象管理」會員模式。"}, "8": {"theme": "女性健康 × 美麗經濟", "why": "皮膚科、婦產、醫美與醫療品牌總監，搭配保養電商、時尚親子部落客與選物電商 COBIE、醫療產業執行長，適合做「女性全週期健康＋選物／保養品牌」。"}}}</script>
@@ -302,20 +315,124 @@ function api(fn,...a){
   if(!GAS)return new Promise((ok,no)=>{setTimeout(()=>{try{ok(demoCall(fn,a))}catch(e){no(e)}},120)});
   const args=(fn==='login'||fn==='getState'||fn==='getStage')?a:[S.token,...a];
   if(fn==='getState')args.unshift(S.token);
-  if(API_URL)return fetch(API_URL,{method:'POST',body:JSON.stringify({fn:fn,args:args}),redirect:'follow',credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('連線失敗，請稍後再試');return r.json()},()=>{throw new Error('網路連線失敗，請稍後再試')}).then(j=>{if(!j.ok)throw new Error(j.error||'發生錯誤');return j.data});
+  if(API_URL){
+    if(QFN.has(fn)){
+      if(!navigator.onLine||OB.list().length){obPush(fn,args);return Promise.resolve(QUEUED)}
+      return post(fn,args,25000).catch(e=>{if(!e.net)throw e;obPush(fn,args);return QUEUED});
+    }
+    if(!navigator.onLine&&NOQ[fn])return Promise.reject(new Error(NOQ[fn]));
+    return post(fn,args).catch(e=>{if(e.net&&NOQ[fn])throw new Error(NOQ[fn]);throw e});
+  }
   return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(new Error(String(e&&e.message||e).replace(/^Error:\s*/,'').replace(/^Exception:\s*/,'')))) [fn](...args));
+}
+/* ---------- 離線：待補傳佇列、資料快取 ---------- */
+const QUEUED={queued:true};
+/* 斷網時可以先存在裝置、連線後自動補傳的動作 */
+const QFN=new Set(['ask','likeQ','saveProfile','addLink','removeLink','saveBP','setTeamName','checkIn','adminSetTable','adminSaveSettings','deleteQ']);
+const NOQ={login:'目前沒有網路，無法登入。請連上網路再試',changePassword:'目前沒有網路，無法改密碼',uploadBP:'目前沒有網路，檔案無法上傳，請連線後再試',uploadPhoto:'目前沒有網路，照片無法上傳，請連線後再試',setAvatar:'目前沒有網路，頭像無法上傳，請連線後再試',adminUploadDeck:'目前沒有網路，簡報無法上傳',deckView:'目前沒有網路，簡報無法開啟'};
+function netErr(m){const e=new Error(m);e.net=true;return e}
+function post(fn,args,ms){
+  const ac=window.AbortController?new AbortController():null,tm=ac&&ms?setTimeout(()=>ac.abort(),ms):0;
+  return fetch(API_URL,{method:'POST',body:JSON.stringify({fn:fn,args:args}),redirect:'follow',credentials:'omit',signal:ac?ac.signal:undefined})
+   .then(r=>{if(!r.ok)throw netErr('連線失敗，請稍後再試');return r.json()},()=>{throw netErr('網路連線失敗，請稍後再試')})
+   .then(j=>{if(!j.ok)throw new Error(j.error||'發生錯誤');return j.data}).finally(()=>clearTimeout(tm));
+}
+const OB={list(){return ls.get('gl_ob')||[]},save(L){ls.set('gl_ob',L);netBadge()}};
+const tokCode=t=>t?String(t).split('|')[0]:null;
+function obPush(fn,args){
+  const op={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),fn:fn,args:args,me:tokCode(args[0]),ts:new Date().toISOString()};
+  const L=OB.list();L.push(op);OB.save(L);
+  if(S.st&&!/^(ask|likeQ|checkIn)$/.test(fn))applyOp(op);
+  S.offline=S.offline||!navigator.onLine;netBadge();
+}
+/* 還沒補傳的動作先套在畫面上的資料，重新整理也不會消失 */
+function applyOp(op){
+  const st=S.st,a=op.args.slice(1),me=op.me;if(!st)return;
+  try{switch(op.fn){
+    case 'saveProfile':{const g=st.guests.find(x=>x.code===me);if(g){g.p=Object.assign({},a[0],g.p&&g.p.av?{av:g.p.av}:{});g.upd=g.upd||op.ts}break}
+    case 'ask':if(!st.qs.some(q=>q.id===a[1]))st.qs=[...st.qs,{id:a[1]||('tmp'+op.id),by:me,text:a[0],likes:0,ts:op.ts,tmp:1}];break;
+    case 'likeQ':{const q=st.qs.find(x=>x.id===a[0]);if(q)q.likes=(Number(q.likes)||0)+1;break}
+    case 'deleteQ':st.qs=st.qs.filter(q=>q.id!==a[0]);break;
+    case 'addLink':if(!st.links.some(l=>l.from===me&&l.to===a[0]&&l.res===a[1]))st.links=[...st.links,{id:'p'+op.id,from:me,to:a[0],res:a[1],note:a[2]||'',ts:op.ts}];break;
+    case 'removeLink':st.links=st.links.filter(l=>l.id!==a[0]);break;
+    case 'saveBP':st.bps[a[0]]=Object.assign({files:[]},st.bps[a[0]],{data:a[1],by:me,ts:op.ts});break;
+    case 'setTeamName':st.settings.teamNames=Object.assign({},st.settings.teamNames,{[a[0]]:a[1]});break;
+    case 'adminSetTable':{const g=st.guests.find(x=>x.code===a[0]);if(g)g.table=Number(a[1]);break}
+    case 'adminSaveSettings':Object.assign(st.settings,a[0]);break;
+    case 'checkIn':(a[0]||[]).forEach(it=>ciLocal(it,me,true));break;
+  }}catch(e){}
+}
+function ciLocal(it,by,pend){
+  const st=S.st;if(!st)return;const L=(st.checkins||[]).filter(x=>x.code!==it.code||!it.undo);
+  if(!it.undo&&!L.some(x=>x.code===it.code))L.push({code:it.code,ts:it.ts,by:by,dev:it.dev,pend:pend?1:0});
+  st.checkins=L;
+}
+async function flush(){
+  if(S.flushing||!API_URL||!OB.list().length)return;
+  S.flushing=true;netBadge();let sent=0;const bad=[],dups=[];
+  try{
+    for(;;){
+      const L=OB.list();if(!L.length)break;
+      let n=1,op=L[0],args=op.args;
+      /* 連續的報到整批送，比較快 */
+      if(op.fn==='checkIn'){while(n<L.length&&L[n].fn==='checkIn'&&L[n].args[0]===op.args[0]&&n<150)n++;args=[op.args[0],L.slice(0,n).flatMap(o=>o.args[1]||[])]}
+      try{const r=await post(op.fn,args,45000);sent+=n;if(op.fn==='checkIn'&&Array.isArray(r))r.forEach(x=>{if(x.st==='dup'&&x.dev!==ciDev())dups.push(x)})}
+      catch(e){if(e.net)break;bad.push((FNAME[op.fn]||op.fn)+'：'+e.message)}
+      const ids=new Set(L.slice(0,n).map(o=>o.id));OB.save(OB.list().filter(o=>!ids.has(o.id)));
+    }
+  }finally{S.flushing=false;netBadge()}
+  if(sent||bad.length){
+    if(bad.length)toast('有 '+bad.length+' 筆沒補傳成功：'+bad[0]);
+    else toast('已自動補傳 '+sent+' 筆離線時的資料');
+    if(dups.length)setTimeout(()=>toast(dups.map(x=>(G(x.code)||{name:x.code}).name).join('、')+' 之前已在別台裝置報到過'),2800);
+    await refresh(true);
+  }
+}
+const FNAME={ask:'提問',likeQ:'按讚',saveProfile:'個人資料',addLink:'連結',removeLink:'取消連結',saveBP:'BP',setTeamName:'組名',checkIn:'報到',adminSetTable:'桌次',adminSaveSettings:'設定',deleteQ:'刪除提問'};
+/* 上次從後台拿到的完整資料存在這台裝置，斷網時照樣能看座位、賓客資料卡、報到名單 */
+function saveCache(st){try{localStorage.setItem('gl_st',JSON.stringify({at:Date.now(),st:st}))}catch(e){}}
+function loadCache(){
+  const c=ls.get('gl_st');if(!c||!c.st||!Array.isArray(c.st.guests))return null;
+  const st=c.st,tc=tokCode(S.token),exp=Number(String(S.token||'').split('|')[1]||0);
+  if(!tc||exp<Date.now()||st.me!==tc){delete st.checkins;delete st.qsLog;st.me=null;st.guests=st.guests.filter(g=>g.group!=='測試')}
+  S.cacheAt=c.at;return st;
+}
+function netBadge(){
+  let el=$('#net');if(!el){el=document.createElement('div');el.id='net';document.body.appendChild(el)}
+  const n=OB.list().length,off=!navigator.onLine||S.offline;
+  const when=S.cacheAt?new Date(S.cacheAt):null,hm=when?`${when.getMonth()+1}/${when.getDate()} ${String(when.getHours()).padStart(2,'0')}:${String(when.getMinutes()).padStart(2,'0')}`:'';
+  let t='';
+  if(S.flushing)t=`<i class="ok"></i>補傳中…（${n} 筆）`;
+  else if(off)t=`<i></i>離線模式${hm?`・資料為 ${hm} 版本`:''}${n?`・<b>${n} 筆待補傳</b>`:''}`;
+  else if(n)t=`<i class="ok"></i><b>${n} 筆待補傳</b>・稍後自動送出`;
+  el.innerHTML=t;el.hidden=!t;
+  if(route()==='checkin')ciPaint();
+}
+/* 有頭像的賓客，先把縮圖抓進快取，斷網時資料卡也有照片 */
+function warmAvatars(){
+  if(S.warmed||!navigator.serviceWorker||!navigator.serviceWorker.controller||!S.st)return;S.warmed=true;
+  const ids=S.st.guests.map(g=>g.p&&g.p.av).filter(x=>/^[-\w]{10,}$/.test(x||''));
+  let i=0;const next=()=>{if(i>=ids.length)return;const im=new Image();im.referrerPolicy='no-referrer';im.onload=im.onerror=()=>setTimeout(next,150);im.src=phThumb(ids[i++],240)};next();next();
 }
 async function refresh(force){
   try{
     const st=await api('getState');
     if(S.token&&!st.me){S.token=null;ls.set('gl_token',null)}
     st.guests=(st.guests||[]).filter(g=>g.group!=='測試'||g.code===st.me);
+    saveCache(st);S.cacheAt=Date.now();S.offline=false;
     S.st=st;S.me=st.me;S.live=true;
+    OB.list().forEach(applyOp);netBadge();setTimeout(warmAvatars,3000);
     const r=route();
     const ae=document.activeElement,typing=ae&&$('#app').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
-    if(force||!(S.uploading||typing||(S.dirty&&(r==='me'||r==='bp'||r==='admin'))))render();
+    if(r==='checkin'&&$('#ciList')&&isStaff())ciPaint();
+    else if(force||!(S.uploading||typing||(S.dirty&&(r==='me'||r==='bp'||r==='admin'))))render();
     drawWho();
-  }catch(e){if(!S.st){S.st=demoState()}if(!S.live&&!S.liveFail){S.liveFail=true;render()}toast('連線不穩，稍後自動重試')}
+  }catch(e){
+    if(!S.st){S.st=demoState()}
+    const first=!S.offline;S.offline=true;netBadge();
+    if(!S.live&&!S.liveFail){S.liveFail=true;render()}else if(force&&route()!=='checkin')render();else if(route()==='checkin')ciPaint();
+    if(first&&!S.cacheAt)toast('連線不穩，稍後自動重試');
+  }
 }
 
 /* ---------- utils ---------- */
@@ -346,7 +463,7 @@ const disp=g=>esc(g.name)+(g.en?` <span class="muted small">${esc(g.en)}</span>`
 const members=t=>S.st.guests.filter(g=>g.table==t);
 const tables=()=>[...new Set(S.st.guests.map(g=>g.table).filter(Boolean))].sort((a,b)=>a-b);
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
-function route(){const h=location.hash.replace('#','');return ['home','tables','map','agenda','sunny','pitch','bp','photos','me','admin'].includes(h)?h:'home'}
+function route(){const h=location.hash.replace('#','');return ['home','tables','map','agenda','sunny','pitch','bp','photos','me','admin','checkin'].includes(h)?h:'home'}
 function bigrams(s){s=String(s).replace(/[\s、，,。／/（）()]/g,'');const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o}
 /* ---------- 資源配對：先比「需求類別」，同類別再用關鍵字加分 ---------- */
 const MCATS=[
@@ -703,7 +820,7 @@ function vMe(){
 function vAdmin(){
   if(S.me!=='ADMIN')return `<section class="sec"><div class="panel" style="max-width:520px;margin:0 auto"><h2>管理</h2><p class="muted">請用管理員帳號登入。</p><button class="btn solid" data-act="login" data-acc="ADMIN">管理員登入</button></div></section>`;
   const st=S.st,ts=[1,2,3,4,5,6,7,8,9,10];
-  return `<section class="sec"><h2>管理</h2><div class="grid g2" style="margin-top:16px;align-items:start">
+  return `<section class="sec"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><h2>管理</h2><a class="btn solid" href="#checkin">報到核對（可離線掃描）</a></div><div class="grid g2" style="margin-top:16px;align-items:start">
   <div class="panel"><h3>活動設定</h3><label for="a_date">活動日期（議程會在當天標示進行中）</label><input id="a_date" type="date" data-me value="${esc(st.settings.eventDate||'')}">
    <label for="a_notice">首頁公告（選填）</label><input id="a_notice" data-me maxlength="300" value="${esc(st.settings.notice||'')}">
    <label for="a_deck">Lulu 演示簡報連結（選填，https 開頭，例如 Google 雲端連結）</label><input id="a_deck" data-me value="${esc(st.settings.lulDeck||'')}">
@@ -714,6 +831,94 @@ function vAdmin(){
    <div id="a_list" style="max-height:640px;overflow:auto">${[...st.guests].sort((a,b)=>a.table-b.table).map(g=>`<div class="row a_row" data-n="${esc(g.name+g.en+g.company)}" style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div style="flex:1">${disp(g)}<div class="small muted">${esc(g.company)}</div></div><select data-settable="${esc(g.code)}" style="width:96px">${ts.map(t=>`<option value="${t}" ${g.table==t?'selected':''}>第 ${t} 桌</option>`).join('')}</select></div>`).join('')}</div></div>
   </div></section>`;
 }
+
+/* ---------- 報到核對（入場掃 QR；斷網也能用，先存在裝置、連線後自動補傳） ---------- */
+const isStaff=()=>S.me==='ADMIN'||/^(測試|工作人員)$/.test(((S.me&&G(S.me))||{}).group||'');
+function ciDev(){let d=ls.get('gl_dev');if(!d){d='D'+Math.random().toString(36).slice(2,6).toUpperCase();ls.set('gl_dev',d)}return d}
+const ciList=()=>(S.st&&S.st.checkins)||[];
+const ciGuests=()=>S.st.guests.filter(g=>g.group!=='測試');
+const ciHM=ts=>{const d=new Date(ts);return isNaN(d)?'':String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function vCheckin(){
+  if(!isStaff())return `<section class="sec"><div class="panel" style="max-width:520px;margin:0 auto"><h2>報到核對</h2><p class="muted">請用管理員或工作人員帳號登入。登入過一次之後，這台裝置斷網也能繼續掃描報到。</p><button class="btn solid" data-act="login" data-acc="ADMIN">登入</button></div></section>`;
+  return `<section class="sec"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h2>報到核對</h2><p class="muted small">掃描入場券 QR。沒有網路也能掃，會先存在這台裝置，連上網路後自動補傳。</p></div><div id="ciStat" class="cistat"></div></div>
+   <div class="grid g2" style="margin-top:14px;align-items:start">
+    <div class="panel"><div class="cicam" id="ciCam"><video id="ciV" playsinline muted autoplay></video><div class="ciframe"></div><div class="cihint" id="ciHint">按「開始掃描」，把入場券 QR 對準框內</div></div>
+     <div class="row" style="margin-top:12px;gap:10px;flex-wrap:wrap"><button class="btn solid" data-act="ciscan">開始掃描</button><button class="btn ghost" data-act="cistop">停止</button></div>
+     <div id="ciRes" class="cires"></div></div>
+    <div class="panel"><input id="ciq" placeholder="搜尋姓名、英文名、帳號、公司或桌號" value="${esc(S.ciQ||'')}" autocomplete="off">
+     <div class="row" style="margin:10px 0;gap:4px;flex-wrap:wrap" id="ciF"></div>
+     <div id="ciList" class="cilist"></div></div>
+   </div></section>`;
+}
+function ciPaint(){
+  if(route()!=='checkin'||!S.st)return;
+  if(!$('#ciList')){if(isStaff())render();return}
+  const map={};ciList().forEach(x=>map[x.code]=x);
+  const gs=ciGuests(),done=gs.filter(g=>map[g.code]).length,pend=ciList().filter(x=>x.pend).length,off=!navigator.onLine||S.offline;
+  $('#ciStat').innerHTML=`<span class="cipill ${off?'off':'on'}">${off?'● 離線中':'● 已連線'}</span><span><b class="gold" style="font-size:24px">${done}</b><span class="muted"> / ${gs.length} 人已報到</span></span>${pend?`<span class="cipill warn">${pend} 筆待補傳</span>`:''}<span class="muted small">本機代號 ${ciDev()}</span>`;
+  const F=S.ciF||'all';
+  $('#ciF').innerHTML=[['all','全部 '+gs.length],['no','未報到 '+(gs.length-done)],['yes','已報到 '+done]].map(([k,l])=>`<button class="chip ${F===k?'g':''}" data-act="cif" data-f="${k}">${l}</button>`).join('');
+  const q=(S.ciQ||'').trim().toLowerCase();
+  let L=gs.filter(g=>!q||(g.name+' '+(g.en||'')+' '+g.code+' '+(g.company||'')+' 第'+g.table+'桌').toLowerCase().includes(q)||String(g.table)===q);
+  if(F==='no')L=L.filter(g=>!map[g.code]);if(F==='yes')L=L.filter(g=>map[g.code]);
+  L.sort((a,b)=>(a.table-b.table)||a.name.localeCompare(b.name,'zh-Hant'));
+  $('#ciList').innerHTML=L.map(g=>{const c=map[g.code];return `<div class="cirow ${c?'done':''}"><div style="flex:1;min-width:0"><b>${esc(g.name)}</b>${g.en?` <span class="muted small">${esc(g.en)}</span>`:''}<div class="small muted">${esc(g.code)}・第 ${g.table||'–'} 桌・${esc(g.company||'')}</div></div>${c?`<span class="small ${c.pend?'warnt':'gold'}" style="white-space:nowrap">✓ ${ciHM(c.ts)}${c.pend?' 待補傳':''}</span><button class="btn sm ghost" data-act="ciundo" data-code="${esc(g.code)}">取消</button>`:`<button class="btn sm solid" data-act="ciin" data-code="${esc(g.code)}">報到</button>`}</div>`}).join('')||'<p class="muted">找不到符合的賓客</p>';
+}
+function ciShow(k,g,ex){
+  const el=$('#ciRes');if(!el)return;el.className='cires '+k;
+  if(k==='bad'){el.innerHTML=`<div class="big">✕ 無法報到</div><div style="margin-top:6px">${g}</div>`;return}
+  el.innerHTML=`<div class="big">${k==='ok'?'✓ 報到成功':'⚠ 已經報到過'}</div><div class="nm">${esc(g.name)}${g.en?` <span class="small muted">${esc(g.en)}</span>`:''}</div><div class="tb">第 <b>${g.table||'–'}</b> 桌</div><div class="small muted">${esc(g.company||'')}</div>${k==='dup'?`<div class="small" style="margin-top:6px">${ciHM(ex.ts)} 已報到${ex.dev&&ex.dev!==ciDev()?`（別台裝置 ${esc(ex.dev)}）`:'（這台裝置）'}</div>`:''}`;
+}
+function ciBeep(ok){
+  try{navigator.vibrate&&navigator.vibrate(ok?80:[60,60,60])}catch(e){}
+  try{const A=S.ac;if(!A)return;const o=A.createOscillator(),g=A.createGain();o.frequency.value=ok?1320:330;g.gain.value=.12;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+(ok?.12:.35))}catch(e){}
+}
+function ciMark(raw){
+  const code=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const g=code&&S.st.guests.find(x=>String(x.code).toUpperCase()===code);
+  if(!g){ciShow('bad',code?`查無此票：${esc(code)}`:'這張 QR 沒有綁定姓名（空白票），請在右側名單搜尋後按「報到」');ciBeep(false);return}
+  const ex=ciList().find(x=>x.code===g.code);
+  if(ex){ciShow('dup',g,ex);ciBeep(false);return}
+  const it={code:g.code,ts:new Date().toISOString(),dev:ciDev()};
+  ciLocal(it,S.me,true);ciShow('ok',g);ciBeep(true);ciPaint();
+  api('checkIn',[it]).then(r=>{
+    if(r===QUEUED)return;
+    (Array.isArray(r)?r:[]).forEach(x=>{if(x.code!==g.code)return;let c=ciList().find(y=>y.code===x.code);if(!c){ciLocal(it,S.me,false);c=ciList().find(y=>y.code===x.code)}if(!c)return;c.pend=0;
+      if(x.st==='dup'){Object.assign(c,{ts:x.ts,by:x.by,dev:x.dev});if(x.dev!==ciDev())toast(g.name+' 其實已在 '+ciHM(x.ts)+' 由別台裝置報到過')}});
+    ciPaint();
+  }).catch(e=>{ciLocal({code:g.code,undo:1});ciPaint();ciShow('bad',esc(e.message||String(e)));});
+}
+function ciUndo(code){
+  ciLocal({code:code,undo:1});ciPaint();const el=$('#ciRes');if(el)el.className='cires',el.innerHTML='';
+  api('checkIn',[{code:code,undo:1,dev:ciDev()}]).catch(e=>toast('取消失敗：'+e.message));
+}
+const CI={};
+async function ciStart(){
+  if(CI.stream)return;
+  try{S.ac=S.ac||new (window.AudioContext||window.webkitAudioContext)();if(S.ac.resume)S.ac.resume()}catch(e){}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('這個瀏覽器不能開相機，請改用 Safari 或 Chrome 開啟');return}
+  try{CI.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})}catch(e){toast('無法開啟相機，請允許這個網頁使用相機');return}
+  const v=$('#ciV');if(!v){ciStop();return}
+  v.srcObject=CI.stream;try{await v.play()}catch(e){}
+  $('#ciHint').textContent='把入場券 QR 對準框內';$('#ciCam').classList.add('on');
+  if(!CI.bd&&'BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code'))CI.bd=new BarcodeDetector({formats:['qr_code']})}catch(e){}}
+  if(!CI.bd&&!window.jsQR)await new Promise(ok=>{const s=document.createElement('script');s.src='jsqr.min.js';s.onload=s.onerror=ok;document.head.appendChild(s)});
+  if(!CI.bd&&!window.jsQR){toast('掃描元件載入失敗，請連上網路重新整理一次');ciStop();return}
+  CI.cv=CI.cv||document.createElement('canvas');CI.run=true;ciLoop();
+}
+async function ciLoop(){
+  if(!CI.run)return;const v=$('#ciV');
+  if(!v||!v.isConnected||v.srcObject!==CI.stream){ciStop();return}
+  let txt='';
+  try{if(v.readyState>=2&&v.videoWidth){
+    if(CI.bd){const r=await CI.bd.detect(v);if(r&&r[0])txt=r[0].rawValue}
+    else{const w=Math.min(720,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth),c=CI.cv;c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,w,h);const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(r)txt=r.data}
+  }}catch(e){}
+  if(txt){const now=Date.now();if(txt!==CI.last||now-CI.lastT>4000)ciMark(ciCode(txt));CI.last=txt;CI.lastT=now}
+  setTimeout(ciLoop,txt?500:120);
+}
+function ciCode(t){t=String(t).trim();try{const u=new URL(t);return u.searchParams.get('u')||''}catch(e){}return t}
+function ciStop(){CI.run=false;if(CI.stream){CI.stream.getTracks().forEach(t=>t.stop());CI.stream=null}const c=$('#ciCam');if(c)c.classList.remove('on');const h=$('#ciHint');if(h)h.textContent='按「開始掃描」，把入場券 QR 對準框內'}
 
 /* ---------- stage / clock ---------- */
 const ST={t:1,dur:300,end:0,remain:300,running:false,layout:'side',url:{}};
@@ -900,10 +1105,12 @@ function render(){
   if(!S.st)return;
   const r=route();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
-  const html={home:vHome,tables:vTables,map:vMap,agenda:vAgenda,sunny:vSunny,pitch:vPitch,bp:vBP,photos:vPhotos,me:vMe,admin:vAdmin}[r]();
+  if(r!=='checkin')ciStop();
+  const html={home:vHome,tables:vTables,map:vMap,agenda:vAgenda,sunny:vSunny,pitch:vPitch,bp:vBP,photos:vPhotos,me:vMe,admin:vAdmin,checkin:vCheckin}[r]();
   $('#app').innerHTML=html;S.dirty=false;
   if(r==='home'){const c=S.seatCode||(S.me&&S.me!=='ADMIN'?S.me:null);if(c)$('#seatOut').innerHTML=(GAS&&!S.live&&!S.liveFail)?'<section class="sec" id="seat"><div class="panel"><p class="muted" style="text-align:center;padding:24px 0">正在載入你的座位…</p></div></section>':seatCard(c)}
   if(r==='map'){drawMap();renderMarket('')}
+  if(r==='checkin')ciPaint();
   if(r==='admin'&&(window.APPURL||S.st.url)&&window.QRCode&&$('#qr')){new QRCode($('#qr'),{text:(window.APPURL||S.st.url),width:200,height:200})}
 }
 function showSeat(code){S.seatCode=code;const o=$('#seatOut');if(o){o.innerHTML=seatCard(code);o.scrollIntoView({behavior:'smooth',block:'start'})}}
@@ -938,6 +1145,11 @@ document.addEventListener('click',async e=>{
   const a=t.dataset.act;if(!a)return;
   const busy=async fn=>{t.disabled=true;try{await fn()}catch(err){toast(err.message||String(err))}finally{t.disabled=false}};
   if(a==='login')return loginDialog(t.dataset.acc);
+  if(a==='ciscan')return ciStart();
+  if(a==='cistop'){ciStop();ciPaint();return}
+  if(a==='ciin'){ciMark(t.dataset.code,'manual');return}
+  if(a==='ciundo'){if(t.dataset.ok!=='1'){t.dataset.ok='1';const o=t.textContent;t.textContent='確定取消？';setTimeout(()=>{if(t.isConnected){t.dataset.ok='';t.textContent=o}},3000);return}ciUndo(t.dataset.code);return}
+  if(a==='cif'){S.ciF=t.dataset.f;ciPaint();return}
   if(a==='pwdlg')return pwDialog();
   if(a==='logout'){S.token=null;S.me=null;ls.set('gl_token',null);await refresh(true);return}
   if(a==='timer')return openTimer(Number(t.dataset.min));
@@ -969,7 +1181,7 @@ document.addEventListener('click',async e=>{
   if(a==='phview')return phView(t.dataset.id);
   if(a==='phshare')return phShare(t.dataset.id);
   if(a==='phdel'){if(!confirm('確定刪除這張照片？'))return;return busy(async()=>{await api('deletePhoto',t.dataset.id);toast('已刪除');await refresh(true)})}
-  if(a==='ask'){const el=$('#qa'),v=el.value.trim();if(!v)return;const tmp={id:'tmp'+Date.now(),by:S.me,text:v,likes:0,ts:new Date().toISOString(),tmp:1};S.st.qs=[...S.st.qs,tmp];el.value='';el.blur();render();api('ask',v).then(()=>refresh(true)).catch(err=>{S.st.qs=S.st.qs.filter(q=>q!==tmp);render();const n=$('#qa');if(n)n.value=v;toast(err.message||String(err))});return}
+  if(a==='ask'){const el=$('#qa'),v=el.value.trim();if(!v)return;const cid='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),tmp={id:cid,by:S.me,text:v,likes:0,ts:new Date().toISOString(),tmp:1};S.st.qs=[...S.st.qs,tmp];el.value='';el.blur();render();api('ask',v,cid).then(r=>r===QUEUED?0:refresh(true)).catch(err=>{S.st.qs=S.st.qs.filter(q=>q!==tmp);render();const n=$('#qa');if(n)n.value=v;toast(err.message||String(err))});return}
   if(a==='like'){const id=t.dataset.id;if(/^tmp/.test(id))return;const q=S.st.qs.find(x=>x.id===id);if(q){q.likes=(Number(q.likes)||0)+1;render()}api('likeQ',id).then(()=>refresh(true)).catch(err=>{if(q){q.likes--;render()}toast(err.message||String(err))});return}
   if(a==='delq'){if(/^tmp/.test(t.dataset.id))return;if(t.dataset.ok!=='1'){t.dataset.ok='1';const o=t.textContent;t.textContent='確定刪除？';setTimeout(()=>{if(t.isConnected){t.dataset.ok='';t.textContent=o}},3000);return}return busy(async()=>{await api('deleteQ',t.dataset.id);toast('已刪除');await refresh(true)})}
   if(a==='saveme')return busy(async()=>{const L=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);await api('saveProfile',{intro:$('#m_intro').value.trim(),strengths:L('#m_str'),edge:$('#m_edge').value.trim(),offers:L('#m_off'),needs:L('#m_need'),contact:$('#m_ct').value.trim()});S.dirty=false;toast('已儲存');await refresh(true)});
@@ -978,6 +1190,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('input',e=>{
   if(e.target.matches('[data-me],[data-bp],#tn'))S.dirty=true;
   if(e.target.id==='mq')renderMarket(e.target.value.trim());
+  if(e.target.id==='ciq'){S.ciQ=e.target.value;ciPaint()}
   if(e.target.id==='a_q'){const q=e.target.value.trim();document.querySelectorAll('.a_row').forEach(r=>r.style.display=!q||r.dataset.n.includes(q)?'':'none')}
   if(e.target.id==='q'){
     const q=e.target.value.trim().toLowerCase(),box=$('#sugg');
@@ -1010,12 +1223,20 @@ window.addEventListener('hashchange',()=>{if(S.walk)S.walk.pause();if(route()!==
 const ro=new ResizeObserver(()=>{if(route()==='map')drawMap()});ro.observe(document.body);
 
 /* ---------- boot ---------- */
-S.st=demoState();if(!GAS)S.me=S.st.me;
+S.st=(API_URL&&loadCache())||demoState();if(!GAS)S.me=S.st.me;
+if(API_URL&&S.st.me){S.me=S.st.me;OB.list().forEach(applyOp)}
+if(API_URL&&!navigator.onLine)S.offline=true;
 const pre=typeof window.PRE==='string'?window.PRE:'';
 if(pre)S.seatCode=pre.toUpperCase();
-render();drawWho();
+render();drawWho();netBadge();
 if(window.VIEW==='clock'||location.hash==='#clock')openClock();
-refresh(true);
+refresh(true).then(flush);
+if(API_URL){
+  window.addEventListener('online',()=>{S.offline=false;netBadge();flush().then(()=>refresh(true))});
+  window.addEventListener('offline',()=>{S.offline=true;netBadge()});
+  setInterval(()=>{if(OB.list().length)flush()},15000);
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 if(GAS)setInterval(()=>{if(document.hidden)return;S.rc=(S.rc||0)+1;if(route()==='sunny'||S.rc%4===0)refresh(false)},8000);
 /* 網站改版時，已開著的頁面在沒在操作時自動換成新版（保留捲動位置） */
 (()=>{try{const y=Number(sessionStorage.getItem('gl_y'));sessionStorage.removeItem('gl_y');if(y)setTimeout(()=>window.scrollTo(0,y),400)}catch(e){}
