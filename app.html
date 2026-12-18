@@ -1122,7 +1122,7 @@ function openTimer(min){
   if(TMUSIC[min])bgmPlay(TMUSIC[min]);
 }
 /* 休息 10 分鐘、分組討論 60 分鐘：循環播放音樂；計時畫面關掉就停 */
-const TMUSIC={10:'break.mp3?v=1',60:'discuss.mp3?v=1'};
+const TMUSIC={10:'break.mp3?v=1',60:'discuss.mp3?v=2'};
 function bgm(){if(!S.bgm){S.bgm=new Audio();S.bgm.loop=true;S.bgm.preload='auto';new MutationObserver(()=>{if(!$('#bgmBtn')&&S.bgm&&!S.bgm.paused)S.bgm.pause()}).observe($('#layer'),{childList:true,subtree:true})}return S.bgm}
 function bgmLabel(){const b=$('#bgmBtn');if(!b)return;const on=S.bgm&&!S.bgm.paused;b.textContent=on?'⏸':'♪';b.title=on?'暫停':'播放';b.setAttribute('aria-label',b.title)}
 function bgmPlay(src){const a=bgm();if(a.getAttribute('src')!==src)a.src=src;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{}).then(bgmLabel);a.onplay=a.onpause=bgmLabel;bgmLabel()}
