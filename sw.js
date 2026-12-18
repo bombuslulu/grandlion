@@ -3,8 +3,8 @@
    - 圖片、字型、程式庫：先用快取，背景再更新
    - 後台 API（script.google.com 的 POST）不經過這裡；斷網時由 app.html 的待補傳佇列處理
    - 講堂影片（sunny/v*）與音樂的分段讀取不快取，避免塞爆手機空間 */
-const VER = 'gl-v1';
-const CORE = ['./', 'index.html', 'app.html', 'kv.jpg?v=1', 'jsqr.min.js'];
+const VER = 'gl-v2';
+const CORE = ['./', 'index.html', 'app.html', 'kv.jpg?v=2', 'jsqr.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => Promise.all(CORE.map(u =>

@@ -222,6 +222,8 @@ body.clockmode .top,body.clockmode .foot,body.clockmode #app{display:none}
 .brand .bt i{font-style:normal}
 @media(max-width:640px){.brand .bt{display:block;font-size:10.5px;line-height:1.3;color:var(--gold);letter-spacing:0;white-space:nowrap;font-family:"Noto Sans TC",sans-serif;font-weight:500}.brand .bt i{display:none}.who{gap:6px}.who .muted{white-space:nowrap;font-size:12.5px}}
 @media(max-width:400px){.brand{gap:8px}.brand img{width:32px;height:36px}.brand b{font-size:16px}.who{gap:4px}.who .muted{font-size:11.5px}.who .btn.sm{padding:5px 9px;font-size:12.5px}}
+.promo-play{position:relative;display:block;width:100%;max-width:640px;aspect-ratio:16/9;margin-top:12px;padding:0;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line2);cursor:pointer;color:#fff}.promo-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8;transition:opacity .2s,transform .4s}.promo-play:hover img{opacity:1;transform:scale(1.02)}.promo-play .pp-btn{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(5,11,36,.6);border:2px solid var(--gold);color:var(--gold2);font-size:38px;display:grid;place-items:center;padding-left:6px;box-shadow:0 0 40px rgba(226,191,115,.35)}.promo-play .pp-txt{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:15px;letter-spacing:.1em;text-shadow:0 2px 8px #000}
+.promo-ov{cursor:default}.promo-ov video{width:100vw;height:100vh;object-fit:contain;display:block;background:#000}.promo-x{position:fixed;top:16px;right:16px;opacity:.35}.promo-x:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -657,6 +659,7 @@ function vAgenda(){
   const toM=s=>{const [a,b]=s.split(':').map(Number);return a*60+b};
   return `<section class="sec"><div class="latin small">THE GRAND LION</div><h2 style="margin-top:10px">議程</h2><p class="lead">主持人：Lion 老獅 × 白袍人生學院 張益豪${ed?`　｜　${esc(ed)}`:''}</p>
   <div class="row" style="margin:14px 0;flex-wrap:wrap"><button class="btn" data-act="timer" data-min="60">分組討論 60 分鐘計時</button><button class="btn" data-act="timer" data-min="5">Demo 5 分鐘計時</button><button class="btn ghost" data-act="timer" data-min="10">休息 10 分鐘</button></div>
+  <div class="panel promo-p" style="margin:6px 0 18px"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 14px"><h3>開場前影片｜闊界系統介紹</h3><span class="muted small">工作人員點擊進入後全螢幕循環播放（有配樂），按 Esc 或「關閉」離開</span></div><button class="promo-play" data-act="promo" aria-label="全螢幕循環播放開場前影片"><img src="${PROMO_POSTER}" alt="闊界系統介紹影片封面" loading="lazy"><span class="pp-btn">▶</span><span class="pp-txt">點擊進入全螢幕循環播放</span></button></div>
   <div class="panel" style="margin:6px 0 18px"><h3>Demo 現場：簡報投放模式</h3><p class="muted small">投影幕左邊放各組上傳的簡報，右邊是不擋畫面的倒數側欄（也可切成可拖曳的浮動小計時）。講者另外用手機或平板打開「講者計時畫面」，就能邊講邊看時間。</p><div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn solid" data-act="stage">開啟簡報投放模式</button><button class="btn" data-act="clockinfo">講者計時畫面怎麼開</button></div></div>
   <div class="ag panel">${AGENDA.map(a=>{const on=ed===today&&hm>=toM(a[0])&&hm<(a[1]?toM(a[1]):toM(a[0])+120);return `<div class="it ${on?'now':''}"><div class="tm">${a[0]}${a[1]?`<span class="muted" style="font-size:18px"> – ${a[1]}</span>`:''}</div><div><h3>${esc(a[2])}</h3>${a[3]?`<p class="muted">${esc(a[3])}</p>`:''}${a[4]?`<a class="small" href="#${a[4]}">前往相關頁面 →</a>`:''}${a[2]==='中場休息'?'<button class="btn sm" data-act="timer" data-min="10" style="margin-top:6px">開始休息 10 分鐘</button>':''}</div></div>`}).join('')}</div></section>`;
 }
@@ -677,6 +680,10 @@ function mdStop(){if(S.hls){try{S.hls.destroy()}catch(e){}S.hls=null}const v=$('
 function mdFs(){const o=$('#mediaov');if(!o)return;if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(o.requestFullscreen)o.requestFullscreen().catch(()=>{});else if(o.webkitRequestFullscreen)o.webkitRequestFullscreen()}
 function mdClose(){mdStop();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});$('#layer').innerHTML=''}
 const SPOSTER='sunny/poster.jpg?v=1';
+const PROMO='promo/grandlion_promo.mp4?v=3',PROMO_POSTER='promo/poster.jpg?v=3';
+function openPromo(){$('#layer').innerHTML=`<div class="poster-ov promo-ov" id="promoov" role="dialog" aria-label="開場前影片"><video src="${PROMO}" poster="${PROMO_POSTER}" autoplay loop playsinline></video><button class="btn sm ghost promo-x" data-act="promoclose">關閉</button></div>`;const o=$('#promoov'),v=o.querySelector('video');const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{});toast('瀏覽器擋住了聲音，點一下影片就會有配樂')});v.addEventListener('click',()=>{if(v.muted){v.muted=false;v.play().catch(()=>{})}});if(o.requestFullscreen)o.requestFullscreen().catch(()=>{});else if(o.webkitRequestFullscreen)o.webkitRequestFullscreen()}
+function promoClose(){const o=$('#promoov');if(!o)return;if((document.fullscreenElement||document.webkitFullscreenElement)){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}const v=o.querySelector('video');if(v)v.pause();$('#layer').innerHTML=''}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#promoov'))promoClose()});
 function openPoster(){$('#layer').innerHTML=`<div class="poster-ov" id="posterov" data-act="posterclose" role="dialog" aria-label="講者海報"><img src="${SPOSTER}" alt="黃冠華 Sunny 特邀講者海報" decoding="sync"></div>`;const o=$('#posterov');if(o.requestFullscreen)o.requestFullscreen().catch(()=>{});else if(o.webkitRequestFullscreen)o.webkitRequestFullscreen()}
 function posterClose(){if((document.fullscreenElement||document.webkitFullscreenElement)){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}$('#layer').innerHTML=''}
 async function openMedia(i){
@@ -1159,6 +1166,8 @@ document.addEventListener('click',async e=>{
   if(a==='md'){openMedia(Number(t.dataset.i));return}
   if(a==='mdfs'){mdFs();return}
   if(a==='mdclose'){mdClose();return}
+  if(a==='promo'){openPromo();return}
+  if(a==='promoclose'){promoClose();return}
   if(a==='poster'){openPoster();return}
   if(a==='posterclose'){posterClose();return}
   if(a==='deck'){openDeck(t.dataset.u,t.dataset.n);return}
@@ -1204,6 +1213,7 @@ document.addEventListener('input',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
+  if($('#promoov')&&e.key==='Escape'){e.preventDefault();promoClose();return}
   if($('#posterov')&&(e.key==='Escape'||e.key===' '||e.key==='Enter')){e.preventDefault();posterClose();return}
   if(DK.doc&&DK.el&&DK.el.isConnected&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){const full=!!$('#deckov'),d={PageDown:1,PageUp:-1}[e.key]||(full?{ArrowRight:1,ArrowDown:1,' ':1,Enter:1,ArrowLeft:-1,ArrowUp:-1,Home:-Infinity,End:Infinity}[e.key]:0);if(d){e.preventDefault();dkGo(d);return}}
   if($('#mediaov')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){const n=SMEDIA.length,c=S.mdCur||0,v=$('#mdv');
